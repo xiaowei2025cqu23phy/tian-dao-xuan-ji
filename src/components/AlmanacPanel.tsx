@@ -177,11 +177,11 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
                 <p className="text-[10px] text-ink-black/45 font-serif-sc leading-relaxed">{data.qian.meaning}</p>
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={handleQianAI}
                 disabled={qianLoading}
-                className="flex-1 py-2.5 bg-ink-black text-white text-[10px] tracking-[0.3em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-30 flex items-center justify-center gap-2"
+                className="flex-1 min-w-[140px] py-2.5 bg-ink-black text-white text-[10px] tracking-[0.3em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-30 flex items-center justify-center gap-2"
               >
                 {qianLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
                 {qianLoading ? '解签中...' : 'AI 解今日之签'}

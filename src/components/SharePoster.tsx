@@ -148,7 +148,7 @@ export function SharePosterModal({ open, onClose, props }: { open: boolean; onCl
           <motion.div
             initial={{ scale: 0.92, y: 16 }}
             animate={{ scale: 1, y: 0 }}
-            className="bg-paper p-6 max-w-sm w-full border border-imperial-red/20 shadow-2xl relative"
+            className="bg-paper p-4 sm:p-6 max-w-sm w-full max-h-[92vh] overflow-y-auto custom-scrollbar border border-imperial-red/20 shadow-2xl relative"
             onClick={e => e.stopPropagation()}
           >
             <button onClick={onClose} className="absolute top-3 right-3 p-1.5 opacity-40 hover:opacity-100 transition-opacity">

@@ -389,23 +389,23 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
   };
 
   return (
-    <div className="space-y-12">
-      <div className="flex flex-wrap gap-4 mb-8">
+    <div className="space-y-8 md:space-y-12">
+      <div className="flex flex-wrap gap-2 sm:gap-4 mb-6 sm:mb-8">
         <button 
           onClick={() => setView('divination')}
-          className={`px-6 py-2.5 text-xs tracking-widest border transition-all ${view === 'divination' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
+          className={`px-4 sm:px-6 py-3 sm:py-2.5 text-xs tracking-widest border transition-all ${view === 'divination' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
         >
           起卦占算
         </button>
         <button 
           onClick={() => setView('theory')}
-          className={`px-6 py-2.5 text-xs tracking-widest border transition-all ${view === 'theory' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
+          className={`px-4 sm:px-6 py-3 sm:py-2.5 text-xs tracking-widest border transition-all ${view === 'theory' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
         >
           易理图解
         </button>
         <button 
           onClick={() => setView('history')}
-          className={`px-6 py-2.5 text-xs tracking-widest border transition-all flex items-center gap-2 ${view === 'history' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
+          className={`px-4 sm:px-6 py-3 sm:py-2.5 text-xs tracking-widest border transition-all flex items-center gap-2 ${view === 'history' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
         >
           <History className="w-3 h-3" />
           历次占算
@@ -428,10 +428,10 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/40 to-transparent"></div>
               </div>
 
-              <div className="scroll-surface p-6 space-y-6">
+              <div className="scroll-surface p-4 sm:p-6 space-y-6">
                 <div>
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-3 font-bold">咨询范畴</label>
-                  <div className="grid grid-cols-3 gap-1">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-1">
                     {QUESTION_CATEGORIES.map(cat => (
                       <button
                         key={cat.id}
@@ -473,13 +473,13 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 </div>
               </div>
 
-              <div className="scroll-surface border border-ink-black/10 p-8 flex flex-col items-center justify-center space-y-8 min-h-[300px] relative overflow-hidden">
+              <div className="scroll-surface border border-ink-black/10 p-4 sm:p-8 flex flex-col items-center justify-center space-y-8 min-h-[300px] relative overflow-hidden">
                 <div className="lattice-corner lattice-tl scale-75 opacity-10" />
                 <div className="lattice-corner lattice-br scale-75 opacity-10" />
                 
                 {method === 'coin' && (
                   <div className="relative z-10 space-y-12 flex flex-col items-center">
-                    <div className="flex gap-6 justify-center">
+                    <div className="flex gap-3 sm:gap-6 justify-center">
                       {[1, 2, 3].map(i => (
                         <motion.div
                           key={i}
@@ -489,7 +489,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                             rotateZ: [0, 15, -15, 0]
                           } : {}}
                           transition={{ duration: 0.6, repeat: status === 'tossing' ? Infinity : 0 }}
-                          className="w-16 h-16 rounded-full bg-gradient-to-br from-[#d4af37] via-[#f2e9d9] to-[#8a8a8a] border-[3px] border-ink-black/10 flex items-center justify-center shadow-2xl relative overflow-hidden"
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#d4af37] via-[#f2e9d9] to-[#8a8a8a] border-[3px] border-ink-black/10 flex items-center justify-center shadow-2xl relative overflow-hidden"
                         >
                           <div className="absolute inset-2 border border-ink-black/5 rounded-full" />
                           <span className="text-ink-black/80 font-brush text-2xl relative z-10">通</span>
@@ -504,7 +504,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                       <button
                         onClick={tossCoins}
                         disabled={lines.length >= 6 || status === 'tossing'}
-                        className="px-12 py-4 bg-ink-black text-white text-[11px] tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-20 shadow-2xl rounded-sm group relative overflow-hidden"
+                        className="px-6 sm:px-12 py-4 min-h-12 bg-ink-black text-white text-[11px] tracking-[0.25em] sm:tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-20 shadow-2xl rounded-sm group relative overflow-hidden"
                       >
                         <span className="relative z-10">{status === 'tossing' ? '演化中...' : lines.length >= 6 ? '起卦完毕' : '掷钱起卦'}</span>
                         <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform" />
@@ -555,7 +555,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                     </div>
                     <button
                       onClick={handleTimeDivination}
-                      className="px-12 py-4 bg-ink-black text-white text-[11px] tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all shadow-2xl"
+                      className="px-6 sm:px-12 py-4 min-h-12 bg-ink-black text-white text-[11px] tracking-[0.25em] sm:tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all shadow-2xl"
                     >
                       捕捉天时
                     </button>
@@ -591,7 +591,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/40 to-transparent"></div>
               </div>
 
-              <div className="flex-1 scroll-surface border border-ink-black/10 p-8 flex flex-col items-center relative overflow-hidden">
+              <div className="flex-1 scroll-surface border border-ink-black/10 p-4 sm:p-8 flex flex-col items-center relative overflow-hidden min-w-0">
                 <div className="lattice-corner lattice-tl" />
                 <div className="lattice-corner lattice-tr" />
                 <div className="lattice-corner lattice-bl" />
@@ -599,11 +599,11 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 
                 <div className="brush-accent absolute left-4 bottom-4 text-8xl opacity-10">易</div>
                 
-                <div className="w-full flex justify-between items-start mb-12 relative z-10">
+                <div className="w-full flex flex-col sm:flex-row sm:justify-between items-start gap-4 mb-8 sm:mb-12 relative z-10 min-w-0">
                    {hexagram ? (
                      <>
                        <div className="space-y-1">
-                          <div className="text-4xl tracking-widest font-calligraphy text-ink-black">{hexagram.original.name}卦</div>
+                          <div className="text-2xl sm:text-4xl tracking-widest font-calligraphy text-ink-black break-words">{hexagram.original.name}卦</div>
                           <div className="text-[10px] opacity-40 uppercase tracking-widest font-bold">序位：{hexagram.original.number} | 音：{hexagram.original.pinyin}</div>
                        </div>
                        <div className="text-right">
@@ -617,11 +617,11 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 </div>
 
                 {/* Hexagram Representation */}
-                <div className="flex flex-col-reverse gap-4 my-8 relative z-10">
+                <div className="flex w-full flex-col-reverse gap-4 my-8 relative z-10">
                    {[0,1,2,3,4,5].map(i => {
                       const line = lines[i];
                       return (
-                        <div key={i} className="relative h-2.5 w-56 transition-all group">
+                        <div key={i} className="relative h-2.5 w-full max-w-56 transition-all group">
                           {line ? (
                             <motion.div 
                               initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
@@ -654,7 +654,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                  <motion.div 
                                    initial={{ opacity: 0, y: -8 }}
                                    animate={{ opacity: 1, y: 0 }}
-                                   className="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-white/95 backdrop-blur-sm border border-imperial-red/20 p-4 shadow-xl z-50 w-72 flex flex-col gap-3"
+                                   className="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-white/95 backdrop-blur-sm border border-imperial-red/20 p-4 shadow-xl z-50 w-[min(18rem,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto flex flex-col gap-3"
                                  >
                                     <div className="flex items-center justify-between border-b border-imperial-red/10 pb-1">
                                       <div className="text-[9px] uppercase tracking-widest text-imperial-red font-bold">
@@ -762,7 +762,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                         </div>
                       </div>
 
-                        <div className="bg-white/60 border-2 border-ink-black/5 p-6 space-y-6 shadow-xl relative overflow-hidden">
+                        <div className="bg-white/60 border-2 border-ink-black/5 p-4 sm:p-6 space-y-6 shadow-xl relative overflow-hidden">
                           <div className="lattice-corner lattice-tl opacity-5" />
                           <div className="lattice-corner lattice-tr opacity-5" />
                           
@@ -791,7 +791,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                              </div>
                           </div>
                           
-                          <div className="flex items-center justify-between py-6 px-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm relative">
+                          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 py-6 px-3 sm:px-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm relative">
                              {/* Ti */}
                              <motion.div 
                                whileHover={{ scale: 1.05 }}
@@ -965,7 +965,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
 
                       {/* 纳甲六爻 */}
                       {liuYao && (
-                        <div className="bg-white/70 border border-ink-black/10 p-6 space-y-5 shadow-xl relative overflow-hidden mt-6">
+                        <div className="bg-white/70 border border-ink-black/10 p-4 sm:p-6 space-y-5 shadow-xl relative overflow-hidden mt-6">
                           <div className="lattice-corner lattice-tl opacity-5" />
                           <div className="lattice-corner lattice-tr opacity-5" />
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-ink-black/10 pb-4 gap-3">
@@ -980,9 +980,9 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                             </div>
                           </div>
 
-                          <div className="space-y-1.5">
+                          <div className="space-y-1.5 overflow-x-auto custom-scrollbar pb-2">
                             {[...liuYao.lines].reverse().map((l) => (
-                              <div key={l.position} className={`flex items-center gap-3 px-3 py-2 rounded-sm border text-[11px] transition-all ${l.isMoving ? 'bg-imperial-red/[0.04] border-imperial-red/25' : 'bg-ink-black/[0.015] border-ink-black/5'}`}>
+                              <div key={l.position} className={`min-w-[360px] flex items-center gap-3 px-3 py-2 rounded-sm border text-[11px] transition-all ${l.isMoving ? 'bg-imperial-red/[0.04] border-imperial-red/25' : 'bg-ink-black/[0.015] border-ink-black/5'}`}>
                                 <span className="w-14 text-[9px] font-bold tracking-widest text-ink-black/45">{l.liuShen}</span>
                                 <span className="w-10 font-mono font-bold text-ink-black/80">{l.ganZhi}</span>
                                 <span className="w-6 text-[9px] text-ink-black/40">{l.element}</span>
@@ -1004,7 +1004,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                       )}
 
                       {hexagram.changed && (
-                        <div className="bg-imperial-red/[0.02] border-2 border-imperial-red/10 p-6 space-y-6 shadow-xl relative overflow-hidden mt-6">
+                        <div className="bg-imperial-red/[0.02] border-2 border-imperial-red/10 p-4 sm:p-6 space-y-6 shadow-xl relative overflow-hidden mt-6 min-w-0">
                           <div className="lattice-corner lattice-tl opacity-5" />
                           <div className="lattice-corner lattice-tr opacity-5" />
                           
@@ -1053,7 +1053,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                             </div>
 
                             <div className="md:col-span-2 space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="p-4 bg-ink-black/[0.03] border border-ink-black/5 rounded-sm">
                                   <span className="text-[9px] uppercase tracking-[0.2em] font-bold opacity-40 block mb-2">变卦卦辞 JUDGEMENT</span>
                                   <p className="text-[12px] font-serif-sc leading-relaxed italic text-ink-black/80">{hexagram.changed.judgement}</p>
@@ -1100,7 +1100,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                       )}
 
                         {/* Comprehensive Evaluation Section */}
-                        <div className="bg-ink-black border-2 border-imperial-red/30 p-6 space-y-6 shadow-2xl relative overflow-hidden mt-8 group">
+                        <div className="bg-ink-black border-2 border-imperial-red/30 p-4 sm:p-6 space-y-6 shadow-2xl relative overflow-hidden mt-8 group">
                           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-imperial-red to-transparent" />
                           <div className="lattice-corner lattice-tl opacity-20" />
                           <div className="lattice-corner lattice-tr opacity-20" />
@@ -1178,7 +1178,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                         </div>
 
                       {!chatHistory.length && (
-                        <div className="flex gap-4 pt-4">
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
                           <button
                             onClick={handleAIInterpret}
                             disabled={aiLoading}
@@ -1211,7 +1211,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             initial={{ opacity: 0, scale: 0.98 }} 
             animate={{ opacity: 1, scale: 1 }} 
             exit={{ opacity: 0, scale: 0.98 }}
-            className="scroll-surface p-8 min-h-[600px] relative"
+            className="scroll-surface p-4 sm:p-8 min-h-[600px] relative"
           >
             <div className="lattice-corner lattice-tl" />
             <div className="lattice-corner lattice-tr" />
@@ -1246,12 +1246,12 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                   </div>
                </div>
 
-               <div className="flex-1 flex items-center justify-center bg-paper/10 border border-ink-black/5 rounded-lg p-12 ink-wash-gradient">
+               <div className="flex-1 flex items-center justify-center bg-paper/10 border border-ink-black/5 rounded-lg p-4 sm:p-12 ink-wash-gradient min-w-0">
                   <AnimatePresence mode="wait">
                     {theoryTab === 'bagua' && <motion.div key="b" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><BaguaCircle /></motion.div>}
                     {theoryTab === 'hexagrams' && (
                       <motion.div key="hex" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="w-full">
-                        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3 max-h-[500px] overflow-y-auto px-2 py-4 custom-scrollbar">
+                        <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-2 sm:gap-3 max-h-[500px] overflow-y-auto px-1 sm:px-2 py-4 custom-scrollbar">
                           {Object.keys(HEXAGRAMS_DATA).sort((a, b) => (HEXAGRAMS_DATA[a].number || 0) - (HEXAGRAMS_DATA[b].number || 0)).map(bin => {
                             const hex = GET_HEX_BY_BINARY(bin);
                             return (
@@ -1280,12 +1280,12 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="scroll-surface p-8 min-h-[600px] relative overflow-hidden"
+            className="scroll-surface p-4 sm:p-8 min-h-[600px] relative overflow-hidden"
           >
             <div className="lattice-corner lattice-tl" />
             <div className="lattice-corner lattice-tr" />
             
-            <div className="flex items-center justify-between mb-12 border-b border-ink-black/10 pb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-12 border-b border-ink-black/10 pb-6">
               <div className="flex items-center gap-4">
                 <History className="w-6 h-6 text-ink-black/40" />
                 <h2 className="text-3xl font-brush text-ink-black">历次占算</h2>
@@ -1318,7 +1318,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                     key={item.id}
                     layoutId={item.id}
                     onClick={() => loadFromHistory(item)}
-                    className="group bg-white/40 border border-ink-black/5 p-6 flex items-center gap-8 cursor-pointer hover:border-imperial-red/30 transition-all hover:bg-white/80 hover:shadow-xl"
+                    className="group bg-white/40 border border-ink-black/5 p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 cursor-pointer hover:border-imperial-red/30 transition-all hover:bg-white/80 hover:shadow-xl"
                   >
                     <div className="text-4xl font-calligraphy text-ink-black group-hover:scale-110 transition-transform">
                       {item.hexagram.original.symbol}
@@ -1356,14 +1356,14 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="scroll-surface p-8 md:p-12 relative overflow-hidden space-y-12 mt-12 bg-paper/60 backdrop-blur-sm"
+            className="scroll-surface p-4 sm:p-8 md:p-12 relative overflow-hidden space-y-8 md:space-y-12 mt-8 md:mt-12 bg-paper/60 backdrop-blur-sm"
           >
             <div className="lattice-corner lattice-tl" />
             <div className="lattice-corner lattice-tr" />
             
             <div className="relative z-10 flex flex-col gap-8">
               <div className="flex items-center gap-4">
-                <div className="vertical-text font-brush text-4xl text-ink-black tracking-[0.4em]">易理解惑</div>
+                <div className="vertical-text font-brush text-2xl sm:text-4xl text-ink-black tracking-[0.25em] sm:tracking-[0.4em]">易理解惑</div>
                 <div className="flex-1 border-b border-ink-black/10 h-[1px]"></div>
               </div>
 
@@ -1371,7 +1371,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
               <div className="space-y-10 max-h-[600px] overflow-y-auto pr-4 custom-scrollbar">
                 {chatHistory.map((msg, idx) => (
                   <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[85%] p-6 rounded-sm border ${msg.role === 'user' ? 'bg-ink-black/5 border-ink-black/20 italic text-sm' : 'bg-white/40 border-ink-black/10 text-xl leading-relaxed shadow-sm'}`}>
+                    <div className={`max-w-[92%] sm:max-w-[85%] p-4 sm:p-6 rounded-sm border ${msg.role === 'user' ? 'bg-ink-black/5 border-ink-black/20 italic text-sm' : 'bg-white/40 border-ink-black/10 text-base sm:text-xl leading-relaxed shadow-sm'}`}>
                       {msg.role === 'assistant' && (
                         <div className="flex items-center gap-2 text-[10px] opacity-30 uppercase tracking-widest mb-4 border-b border-ink-black/5 pb-2 font-bold">
                           <MessageSquare className="w-3 h-3" /> 天道神谕
@@ -1395,7 +1395,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
               </div>
 
               {/* Follow up Input */}
-              <div className="pt-8 border-t border-ink-black/20 flex gap-6">
+              <div className="pt-8 border-t border-ink-black/20 flex flex-col sm:flex-row gap-4 sm:gap-6">
                 <input
                   value={followUp}
                   onChange={(e) => setFollowUp(e.target.value)}
@@ -1434,7 +1434,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="bg-paper p-8 max-w-lg w-full border border-imperial-red/20 shadow-2xl relative ink-wash-gradient"
+              className="bg-paper p-4 sm:p-8 max-w-lg w-full max-h-[85vh] overflow-y-auto border border-imperial-red/20 shadow-2xl relative ink-wash-gradient"
               onClick={e => e.stopPropagation()}
             >
               <div className="lattice-corner lattice-tl" />
@@ -1442,14 +1442,14 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
               
               <button 
                 onClick={() => setSelectedLineIdx(null)}
-                className="absolute top-6 right-6 text-[10px] uppercase tracking-widest opacity-30 hover:opacity-100 font-bold"
+                className="absolute top-3 right-3 sm:top-6 sm:right-6 min-h-10 px-2 text-[10px] uppercase tracking-widest opacity-50 hover:opacity-100 font-bold"
               >
                 关闭 CLOSE
               </button>
 
               <div className="space-y-8">
-                 <div className="flex items-baseline gap-4 border-b border-ink-black/10 pb-4">
-                    <h2 className="text-4xl font-brush text-imperial-red">{hexagram.original.name}卦</h2>
+                 <div className="flex flex-wrap items-baseline gap-2 sm:gap-4 border-b border-ink-black/10 pb-4">
+                    <h2 className="text-2xl sm:text-4xl font-brush text-imperial-red">{hexagram.original.name}卦</h2>
                     <span className="text-xl font-brush opacity-60">· {['初', '二', '三', '四', '五', '上'][selectedLineIdx]}爻</span>
                  </div>
 
@@ -1540,7 +1540,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="bg-paper p-8 max-w-2xl w-full border border-ink-black/20 shadow-2xl relative scroll-surface ink-wash-gradient"
+              className="bg-paper p-4 sm:p-8 max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-ink-black/20 shadow-2xl relative scroll-surface ink-wash-gradient"
               onClick={e => e.stopPropagation()}
             >
               <div className="lattice-corner lattice-tl" />
@@ -1548,17 +1548,17 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
               
               <button 
                 onClick={() => setSelectedGalleryHex(null)}
-                className="absolute top-6 right-6 text-[10px] uppercase tracking-widest opacity-30 hover:opacity-100 font-bold"
+                className="absolute top-3 right-3 sm:top-6 sm:right-6 min-h-10 px-2 text-[10px] uppercase tracking-widest opacity-50 hover:opacity-100 font-bold"
               >
                 关闭 CLOSE
               </button>
 
-              <div className="flex gap-12 items-start">
+              <div className="flex flex-col sm:flex-row gap-8 sm:gap-12 items-center sm:items-start">
                 <div className="flex flex-col items-center gap-6">
-                   <div className="text-8xl font-calligraphy text-ink-black mb-4">{selectedGalleryHex.symbol}</div>
+                   <div className="text-6xl sm:text-8xl font-calligraphy text-ink-black mb-4">{selectedGalleryHex.symbol}</div>
                    <div className="flex flex-col-reverse gap-2">
                      {selectedGalleryHex.binary.split('').map((char, i) => (
-                       <div key={i} className="flex justify-between w-32 h-1.5 gap-1">
+                       <div key={i} className="flex justify-between w-24 sm:w-32 h-1.5 gap-1">
                           {char === '1' ? (
                             <div className="w-full h-full bg-ink-black/80" />
                           ) : (
@@ -1574,7 +1574,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
 
                 <div className="flex-1 space-y-6">
                   <div>
-                    <h2 className="text-4xl font-brush mb-2">{selectedGalleryHex.name}卦</h2>
+                    <h2 className="text-2xl sm:text-4xl font-brush mb-2">{selectedGalleryHex.name}卦</h2>
                     <p className="text-xs opacity-50 font-bold uppercase tracking-widest">
                        {selectedGalleryHex.pinyin} | 第{selectedGalleryHex.number}卦
                     </p>

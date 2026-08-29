@@ -47,13 +47,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-ink-black font-serif-sc selection:bg-amber-gold/30 relative flex flex-col items-center p-8 overflow-x-hidden taoji-pattern pb-24">
+    <div className="min-h-screen text-ink-black font-serif-sc selection:bg-amber-gold/30 relative flex flex-col items-center p-4 sm:p-6 md:p-8 overflow-x-hidden taoji-pattern pb-24">
       {/* Ancient Framing */}
       <div className="fixed inset-0 pointer-events-none z-50">
-        <div className="lattice-corner lattice-tl m-4 border-ink-black/20" />
-        <div className="lattice-corner lattice-tr m-4 border-ink-black/20" />
-        <div className="lattice-corner lattice-bl m-4 border-ink-black/20" />
-        <div className="lattice-corner lattice-br m-4 border-ink-black/20" />
+        <div className="lattice-corner lattice-tl m-3 sm:m-4 border-ink-black/20" />
+        <div className="lattice-corner lattice-tr m-3 sm:m-4 border-ink-black/20" />
+        <div className="lattice-corner lattice-bl m-3 sm:m-4 border-ink-black/20" />
+        <div className="lattice-corner lattice-br m-3 sm:m-4 border-ink-black/20" />
       </div>
 
       {/* Ink Wash Background Elements */}
@@ -66,16 +66,16 @@ export default function App() {
       </div>
 
       {/* Brush Accents in Background */}
-      <div className="fixed top-20 left-20 brush-accent text-[25vw] opacity-[0.05] text-ink-black">乾</div>
-      <div className="fixed bottom-20 right-20 brush-accent text-[25vw] opacity-[0.05] text-imperial-red">坤</div>
+      <div className="fixed top-20 left-4 sm:left-20 brush-accent text-[40vw] md:text-[25vw] opacity-[0.05] text-ink-black">乾</div>
+      <div className="fixed bottom-20 right-4 sm:right-20 brush-accent text-[40vw] md:text-[25vw] opacity-[0.05] text-imperial-red">坤</div>
 
-      <div className="fixed inset-8 border border-ink-black/5 pointer-events-none z-50"></div>
+      <div className="fixed inset-4 sm:inset-8 border border-ink-black/5 pointer-events-none z-50"></div>
 
       {/* Bagua Animated Ring Background */}
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bagua-ring opacity-[0.06] pointer-events-none z-0" />
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200vw] h-[200vw] sm:w-[900px] sm:h-[900px] bagua-ring opacity-[0.06] pointer-events-none z-0" />
 
       {/* Settings Panel */}
-      <div className="fixed top-8 right-8 z-[60] flex items-center gap-4">
+      <div className="fixed top-5 sm:top-8 right-5 sm:right-8 z-[60] flex items-center gap-4">
         <button 
           onClick={() => setShowSettings(true)}
           className="p-2.5 border border-ink-black/10 bg-white/90 rounded-full hover:bg-white transition-all text-ink-black shadow-xl backdrop-blur-md flex items-center gap-2 group"
@@ -93,52 +93,52 @@ export default function App() {
         onSave={saveConfig}
       />
 
-      <header className="w-full max-w-7xl flex flex-col md:flex-row justify-between items-center md:items-end mb-20 px-6 md:px-12 z-10 gap-12 mt-24 md:mt-20">
+      <header className="w-full max-w-7xl flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-20 px-2 sm:px-6 md:px-12 z-10 gap-6 sm:gap-12 mt-20 md:mt-20">
         <div className="flex flex-col text-center md:text-left relative">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}
-            className="text-7xl md:text-9xl font-brush tracking-[0.2em] mb-4 text-ink-black ink-glow drop-shadow-sm"
+            className="text-5xl sm:text-7xl md:text-9xl font-brush tracking-[0.2em] mb-4 text-ink-black ink-glow drop-shadow-sm"
           >
             天道玄机
           </motion.h1>
-          <div className="flex items-center gap-6 text-[13px] tracking-[0.6em] opacity-60 justify-center md:justify-start font-bold text-imperial-red">
+          <div className="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-[13px] tracking-[0.4em] sm:tracking-[0.6em] opacity-60 justify-center md:justify-start font-bold text-imperial-red">
             <span>梅香透骨</span>
-            <div className="w-16 h-[1px] bg-imperial-red/20" />
+            <div className="w-10 sm:w-16 h-[1px] bg-imperial-red/20" />
             <span>格物致知</span>
           </div>
         </div>
-        
+
         <div className="text-center md:text-right border-l-0 md:border-l border-ink-black/10 pl-0 md:pl-10 space-y-2">
-          <div className="text-5xl font-calligraphy text-ink-black/90">岁次 {era.year}年</div>
-          <div className="text-sm opacity-50 tracking-[0.4em] font-bold text-imperial-red">{era.month}{era.poetic ? ` · ${era.poetic}` : ''}</div>
+          <div className="text-4xl sm:text-5xl font-calligraphy text-ink-black/90">岁次 {era.year}年</div>
+          <div className="text-xs sm:text-sm opacity-50 tracking-[0.4em] font-bold text-imperial-red">{era.month}{era.poetic ? ` · ${era.poetic}` : ''}</div>
         </div>
       </header>
 
-      <main className="w-full max-w-7xl flex-1 z-10 mb-20 px-6 md:px-12">
+      <main className="w-full max-w-7xl flex-1 z-10 mb-20 px-2 sm:px-6 md:px-12">
         {/* Tab Navigation (Classical Style) */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
-          <div className="flex p-2.5 border border-ink-black/10 bg-white/50 shadow-2xl backdrop-blur-md relative group rounded-sm ring-1 ring-white/20">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12 mb-10 md:mb-16">
+          <div className="grid grid-cols-4 w-full p-2 sm:p-2.5 border border-ink-black/10 bg-white/50 shadow-2xl backdrop-blur-md relative group rounded-sm ring-1 ring-white/20 gap-1.5 sm:gap-0">
             <button
                onClick={() => setActiveTab('bazi')}
-               className={`w-36 sm:w-44 md:w-64 py-5 transition-all text-[15px] tracking-[0.6em] font-bold relative z-10 ${activeTab === 'bazi' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'bazi' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               生辰八字
             </button>
             <button
                onClick={() => setActiveTab('iching')}
-               className={`w-36 sm:w-44 md:w-64 py-5 transition-all text-[15px] tracking-[0.6em] font-bold relative z-10 ${activeTab === 'iching' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'iching' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               周易起卦
             </button>
             <button
                onClick={() => setActiveTab('hehun')}
-               className={`w-36 sm:w-44 md:w-64 py-5 transition-all text-[15px] tracking-[0.6em] font-bold relative z-10 ${activeTab === 'hehun' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'hehun' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               合婚问姻
             </button>
             <button
                onClick={() => setActiveTab('zeri')}
-               className={`w-36 sm:w-44 md:w-64 py-5 transition-all text-[15px] tracking-[0.6em] font-bold relative z-10 ${activeTab === 'zeri' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'zeri' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               择吉日
             </button>
@@ -202,15 +202,15 @@ export default function App() {
 
       <AlmanacPanel aiConfig={aiConfig} />
 
-      <footer className="w-full max-w-7xl px-12 py-12 flex flex-col md:flex-row justify-between items-center gap-8 z-10 border-t border-dark-gold/10 mt-12 bg-white/20 backdrop-blur-sm">
-        <div className="flex flex-wrap justify-center gap-8 text-[10px] tracking-[0.3em] font-bold uppercase opacity-50">
+      <footer className="w-full max-w-7xl px-4 sm:px-12 py-8 md:py-12 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 z-10 border-t border-dark-gold/10 mt-12 bg-white/20 backdrop-blur-sm">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[10px] tracking-[0.3em] font-bold uppercase opacity-50">
           <span>梅花易数 MEIHUA</span>
           <span className="hidden md:inline">·</span>
           <span>河图洛书 COSMOLOGY</span>
           <span className="hidden md:inline">·</span>
           <span>纳甲排盘 NAJIA</span>
         </div>
-        <div className="text-[10px] tracking-[0.2em] opacity-40 font-bold uppercase">
+        <div className="text-center text-[10px] tracking-[0.2em] opacity-40 font-bold uppercase">
           © {new Date().getFullYear()} · 天道玄机 · 顺天应人 · HEAVENLY DECRYPT
         </div>
       </footer>

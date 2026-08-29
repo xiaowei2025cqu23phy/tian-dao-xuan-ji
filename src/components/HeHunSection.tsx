@@ -159,7 +159,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
             ].map(p => (
               <React.Fragment key={p.key}>
                 <PersonCard title={p.title} subtitle="请选择生肖">
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                     {SHENG_XIAO_LIST.map(s => (
                       <button
                         key={s}
@@ -191,14 +191,14 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">出生日期</label>
                   <div className="flex items-center gap-3">
                     <CalendarDays className="w-4 h-4 opacity-30" />
-                    <input type="date" value={p.date} onChange={e => p.setDate(e.target.value)} className="w-full bg-transparent p-1 text-sm focus:outline-none cursor-pointer" />
+                    <input type="date" value={p.date} onChange={e => p.setDate(e.target.value)} className="w-full bg-transparent p-1 text-base sm:text-sm focus:outline-none cursor-pointer" />
                   </div>
                 </div>
                 <div className="border-b border-ink-black/15 pb-1">
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">出生时辰</label>
                   <div className="flex items-center gap-3">
                     <Clock className="w-4 h-4 opacity-30" />
-                    <input type="time" value={p.time} onChange={e => p.setTime(e.target.value)} className="w-full bg-transparent p-1 text-sm focus:outline-none cursor-pointer" />
+                    <input type="time" value={p.time} onChange={e => p.setTime(e.target.value)} className="w-full bg-transparent p-1 text-base sm:text-sm focus:outline-none cursor-pointer" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -227,7 +227,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
         <button
           onClick={mode === 'shengxiao' ? () => handleShengXiao(sxA, sxB) : handleBaziCalc}
           disabled={mode === 'shengxiao' ? !sxA || !sxB : !dateA || !dateB}
-          className="px-16 py-4 bg-imperial-red text-white text-[11px] tracking-[0.5em] font-bold uppercase hover:bg-ink-black transition-all disabled:opacity-25 shadow-2xl"
+          className="px-10 sm:px-16 py-4 bg-imperial-red text-white text-[11px] tracking-[0.5em] font-bold uppercase hover:bg-ink-black transition-all disabled:opacity-25 shadow-2xl"
         >
           {mode === 'shengxiao' ? '合参生肖' : '排盘合婚'}
         </button>
@@ -236,7 +236,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
 
       {/* 结果区 */}
       {(sxRels || (baziA && baziB && score)) && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="scroll-surface p-8 md:p-10 space-y-8 relative overflow-hidden">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="scroll-surface p-5 sm:p-8 md:p-10 space-y-8 relative overflow-hidden">
           <div className="lattice-corner lattice-tl" />
           <div className="lattice-corner lattice-tr" />
           <div className="lattice-corner lattice-bl" />
@@ -248,10 +248,10 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
                 <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
                 <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">生肖缘分解读</span>
               </div>
-              <div className="flex items-center gap-6">
-                <span className="font-brush text-6xl text-imperial-red">{sxA}</span>
+              <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
+                <span className="font-brush text-5xl sm:text-6xl text-imperial-red">{sxA}</span>
                 <span className="text-2xl opacity-30">♥</span>
-                <span className="font-brush text-6xl text-ink-black">{sxB}</span>
+                <span className="font-brush text-5xl sm:text-6xl text-ink-black">{sxB}</span>
               </div>
               <div className="space-y-2">
                 {sxRels.length > 0 ? sxRels.map(r => (
@@ -292,8 +292,8 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
                       ].map(c => (
                         <div key={c.label} className="p-2 bg-white/70 border border-ink-black/5 rounded-sm">
                           <div className="text-[8px] opacity-35 tracking-widest font-bold">{c.label}</div>
-                          <div className="font-brush text-lg text-ink-black">{c.v}</div>
-                          <div className="text-[8px] opacity-40">{c.n}</div>
+                          <div className="font-brush text-base sm:text-lg text-ink-black">{c.v}</div>
+                          <div className="text-[8px] opacity-40 truncate" title={c.n}>{c.n}</div>
                         </div>
                       ))}
                     </div>
@@ -301,7 +301,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
                 ))}
               </div>
 
-              <div className="flex flex-col md:flex-row items-center gap-8 p-6 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
+              <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 p-4 sm:p-6 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
                 <div className="relative w-32 h-32">
                   <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
                     <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(28,29,33,0.08)" strokeWidth="10" />

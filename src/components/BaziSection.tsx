@@ -161,7 +161,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
             <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/30 to-transparent"></div>
           </div>
           
-          <div className="scroll-surface p-8 space-y-8 relative overflow-hidden">
+          <div className="scroll-surface p-4 md:p-8 space-y-6 md:space-y-8 relative overflow-hidden">
             <div className="lattice-corner lattice-tl opacity-10" />
             <div className="lattice-corner lattice-br opacity-10" />
             
@@ -281,7 +281,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
               <motion.div 
                 key="empty"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex-1 flex flex-col items-center justify-center scroll-surface p-12 opacity-30 italic text-xs space-y-6"
+                className="flex-1 flex flex-col items-center justify-center scroll-surface p-4 md:p-12 opacity-30 italic text-xs space-y-6 text-center min-w-0"
               >
                 <div className="w-16 h-16 border border-ink-black/20 flex items-center justify-center rotate-45">
                   <User className="w-8 h-8 rotate-[-45deg] stroke-1" />
@@ -292,15 +292,15 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
               <motion.div 
                 key="result"
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                className="scroll-surface p-8 md:p-12 relative space-y-12 overflow-hidden"
+                className="scroll-surface p-4 md:p-12 relative space-y-8 md:space-y-12 overflow-hidden min-w-0"
               >
                 <div className="lattice-corner lattice-tl" />
                 <div className="lattice-corner lattice-tr" />
                 <div className="lattice-corner lattice-bl" />
                 <div className="lattice-corner lattice-br" />
 
-                <div className="brush-accent absolute right-10 top-20 text-9xl">天</div>
-                <div className="brush-accent absolute left-10 bottom-20 text-9xl">道</div>
+                <div className="brush-accent absolute right-4 md:right-10 top-20 text-7xl md:text-9xl">天</div>
+                <div className="brush-accent absolute left-4 md:left-10 bottom-20 text-7xl md:text-9xl">道</div>
 
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <span className="text-[10px] px-2.5 py-1 bg-ink-black text-white font-bold tracking-[0.3em]">{gender === 'male' ? '乾造' : '坤造'}</span>
@@ -315,7 +315,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative">
+                <div className="grid grid-cols-4 gap-1.5 sm:gap-3 md:gap-4 relative min-w-0">
                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
                       <div className="text-[180px] font-brush">命</div>
                    </div>
@@ -341,7 +341,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
                       <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">五行能量分布 (Magnitude)</span>
                     </div>
-                    <div className="grid grid-cols-5 gap-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
                       {Object.entries(result.fiveElements).map(([key, value]) => {
                         const strength = result.monthCommand.strength[key];
                         const isStrong = strength === '旺' || strength === '相';
@@ -438,7 +438,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
                       <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">五行缺行与补益 (Elemental Deficiency)</span>
                     </div>
-                    <div className="p-6 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm space-y-4">
+                    <div className="p-4 md:p-6 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm space-y-4">
                       <p className="text-[11px] text-ink-black/70 font-serif-sc leading-relaxed">
                         命局四柱干支本气中，<span className="text-imperial-red font-bold">{result.missingElements.map(el => `${el}行`).join('、')}</span> 未现。
                         <span className="opacity-50">（地支藏干之中或有余气，此处仅计本气。）</span>
@@ -473,7 +473,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                       <div className="lg:col-span-7 space-y-8">
                         <div className="space-y-4">
                           <div className="flex items-center gap-4">
-                            <div className="text-5xl font-brush text-imperial-red">{result.structure.name}</div>
+                            <div className="text-3xl md:text-5xl font-brush text-imperial-red break-words">{result.structure.name}</div>
                             <div className="h-[1px] flex-1 bg-gradient-to-r from-imperial-red/20 to-transparent"></div>
                           </div>
                           <p className="text-sm font-serif-sc leading-relaxed text-ink-black/80 italic">
@@ -482,8 +482,8 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                         </div>
 
                         {/* Deep Dive: Day Master vs Month Command */}
-                        <div className="bg-paper shadow-sm border border-ink-black/5 p-6 space-y-6">
-                          <div className="flex items-center justify-between border-b border-ink-black/5 pb-4">
+                        <div className="bg-paper shadow-sm border border-ink-black/5 p-4 md:p-6 space-y-6">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-ink-black/5 pb-4">
                             <span className="text-[10px] uppercase tracking-widest font-bold opacity-40">日主与月令关系深探 (Relational Deep Dive)</span>
                             <div className="flex gap-2">
                               <span className="text-[10px] px-2 py-0.5 bg-imperial-red text-white font-bold">{result.dayMaster} · {result.dayMasterElement}</span>
@@ -695,7 +695,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                       <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">喜用神与幸运元素 (Xi Yong)</span>
                     </div>
                     <div className="space-y-5">
-                      <div className="flex flex-wrap items-center gap-3 p-5 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
+                      <div className="flex flex-wrap items-center gap-3 p-4 md:p-5 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
                         <span className={`px-3 py-1.5 text-[12px] font-bold tracking-widest text-white ${xiYong.strength === '身强' ? 'bg-[#a81f1f]' : xiYong.strength === '身弱' ? 'bg-[#1e3a8a]' : 'bg-[#7c512d]'}`}>
                           {xiYong.strength}
                         </span>
@@ -737,7 +737,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                       {(() => {
                         const cur = getCurrentLiuYue(new Date(), result.dayMaster);
                         return (
-                          <div className="flex-1 min-w-[220px] p-4 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
+                          <div className="flex-1 min-w-0 sm:min-w-[220px] p-4 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
                             <div className="text-[9px] uppercase tracking-widest opacity-40 font-bold mb-2">当前流月（{cur.jieName}起）</div>
                             <div className="flex items-baseline gap-3">
                               <span className="font-brush text-3xl text-imperial-red">{cur.ganZhi}</span>
@@ -747,7 +747,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                         );
                       })()}
                       {liuRi && (
-                        <div className="flex-1 min-w-[220px] p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm">
+                        <div className="flex-1 min-w-0 sm:min-w-[220px] p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm">
                           <div className="text-[9px] uppercase tracking-widest opacity-40 font-bold mb-2">今日流日（{liuRi.ganZhi}）</div>
                           <p className="text-[10px] leading-relaxed text-ink-black/65 font-serif-sc">{liuRi.desc}</p>
                           <span className="text-[9px] text-imperial-red font-bold mt-1 inline-block">日干十神 · {liuRi.shiShen}</span>
@@ -810,22 +810,22 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="scroll-surface p-8 md:p-12 relative overflow-hidden space-y-12 mt-12 bg-paper/60 backdrop-blur-sm shadow-2xl"
+            className="scroll-surface p-4 md:p-12 relative overflow-hidden space-y-8 md:space-y-12 mt-8 md:mt-12 bg-paper/60 backdrop-blur-sm shadow-2xl min-w-0"
           >
             <div className="lattice-corner lattice-tl opacity-10" />
             <div className="lattice-corner lattice-tr opacity-10" />
             
             <div className="relative z-10 flex flex-col gap-8">
               <div className="flex items-center gap-4">
-                <div className="vertical-text font-brush text-4xl text-ink-black tracking-[0.4em]">先生解惑</div>
+                <div className="vertical-text font-brush text-3xl md:text-4xl text-ink-black tracking-[0.4em]">先生解惑</div>
                 <div className="flex-1 border-b border-ink-black/10 h-[1px]"></div>
               </div>
 
               {/* Chat View */}
-              <div className="space-y-10 max-h-[600px] overflow-y-auto pr-4 custom-scrollbar">
+              <div className="space-y-6 md:space-y-10 max-h-[600px] overflow-y-auto pr-1 md:pr-4 custom-scrollbar min-w-0">
                 {chatHistory.map((msg, idx) => (
                   <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[85%] p-6 rounded-sm border ${msg.role === 'user' ? 'bg-ink-black/5 border-ink-black/20 italic text-sm' : 'bg-white/40 border-ink-black/10 text-xl leading-relaxed shadow-sm'}`}>
+                    <div className={`max-w-[92%] md:max-w-[85%] min-w-0 p-4 md:p-6 rounded-sm border break-words ${msg.role === 'user' ? 'bg-ink-black/5 border-ink-black/20 italic text-sm' : 'bg-white/40 border-ink-black/10 text-base md:text-xl leading-relaxed shadow-sm'}`}>
                       {msg.role === 'assistant' && (
                         <div className="flex items-center gap-2 text-[10px] opacity-30 uppercase tracking-widest mb-4 border-b border-ink-black/5 pb-2 font-bold">
                           <MessageSquare className="w-3 h-3" /> 天道神谕
@@ -849,7 +849,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
               </div>
 
               {/* Follow up Input */}
-              <div className="pt-8 border-t border-ink-black/20 flex gap-6">
+              <div className="pt-6 md:pt-8 border-t border-ink-black/20 flex flex-col sm:flex-row gap-3 sm:gap-6">
                 <input
                   value={followUp}
                   onChange={(e) => setFollowUp(e.target.value)}
@@ -930,14 +930,14 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
   const bInfo = BRANCH_INFO[branch];
 
   return (
-    <div className={`flex flex-col items-center justify-center bg-white/40 border transition-all ${isMaster ? 'border-imperial-red shadow-2xl z-10 ring-1 ring-imperial-red/20' : 'border-ink-black/10'} p-6 relative h-full group rounded-sm`}>
+    <div className={`flex flex-col items-center justify-center bg-white/40 border transition-all ${isMaster ? 'border-imperial-red shadow-2xl z-10 ring-1 ring-imperial-red/20' : 'border-ink-black/10'} p-2 sm:p-4 md:p-6 relative h-full min-w-0 group rounded-sm`}>
       {isMaster && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-imperial-red text-white text-[10px] px-4 py-1 font-bold whitespace-nowrap tracking-widest shadow-lg rounded-sm">
+        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-imperial-red text-white text-[8px] sm:text-[10px] px-1.5 sm:px-4 py-1 font-bold whitespace-nowrap tracking-normal sm:tracking-widest shadow-lg rounded-sm">
           日主 MASTER
         </div>
       )}
       
-      <div className="flex items-center gap-2 mb-10">
+      <div className="flex items-center gap-1 sm:gap-2 mb-5 sm:mb-8 md:mb-10">
         <span className="text-[10px] opacity-50 uppercase tracking-[0.4em] group-hover:opacity-100 transition-opacity font-bold">{label}</span>
         <button 
           onClick={() => setShowInfo(!showInfo)}
@@ -947,10 +947,10 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
         </button>
       </div>
 
-      <div className="flex flex-col items-center gap-6">
-        <span className={`text-7xl md:text-8xl font-brush ${elementColor} leading-none ink-glow select-none`}>{stem}</span>
+      <div className="flex flex-col items-center gap-3 sm:gap-5 md:gap-6">
+        <span className={`text-5xl sm:text-6xl md:text-8xl font-brush ${elementColor} leading-none ink-glow select-none`}>{stem}</span>
         <div className="relative group/branch">
-          <span className={`text-7xl md:text-8xl font-brush ${elementColor} leading-none ink-glow select-none`}>{branch}</span>
+          <span className={`text-5xl sm:text-6xl md:text-8xl font-brush ${elementColor} leading-none ink-glow select-none`}>{branch}</span>
           <button 
             onClick={() => setShowInfo(true)}
             className="absolute -right-1 top-1/2 -translate-y-1/2 opacity-20 hover:opacity-100 p-2 hover:text-imperial-red transition-all flex flex-col items-center gap-1 group/qibtn"
@@ -962,7 +962,7 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
         </div>
       </div>
       
-      <div className={`mt-12 h-[2px] w-12 ${isMaster ? 'bg-imperial-red/40' : 'bg-ink-black/20'}`} />
+      <div className={`mt-6 sm:mt-9 md:mt-12 h-[2px] w-8 sm:w-10 md:w-12 ${isMaster ? 'bg-imperial-red/40' : 'bg-ink-black/20'}`} />
 
       <div className="mt-4 text-center space-y-1.5">
         <div className={`text-[10px] font-bold tracking-[0.3em] ${isMaster ? 'text-imperial-red' : 'text-ink-black/60'}`}>{shiShen || '—'}</div>
@@ -980,7 +980,7 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="absolute inset-0 z-20 bg-white/95 backdrop-blur-md p-6 flex flex-col justify-start overflow-y-auto rounded-sm border border-imperial-red/20 shadow-2xl"
+            className="absolute inset-0 z-20 max-h-[85vh] bg-white/95 backdrop-blur-md p-3 sm:p-4 md:p-6 flex flex-col justify-start overflow-y-auto rounded-sm border border-imperial-red/20 shadow-2xl break-words"
           >
             <button 
               onClick={() => setShowInfo(false)}
@@ -988,7 +988,7 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
             >
               关闭 ×
             </button>
-            <div className="space-y-6 pt-4">
+            <div className="space-y-4 md:space-y-6 pt-4 min-w-0">
               <div className="border-b border-ink-black/5 pb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl font-brush text-imperial-red">{stem}</span>

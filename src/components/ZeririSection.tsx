@@ -82,15 +82,15 @@ export default function ZeririSection() {
       )}
 
       {/* 日历 */}
-      <div className="scroll-surface p-6 md:p-8 relative overflow-hidden">
+      <div className="scroll-surface p-3 sm:p-6 md:p-8 relative overflow-hidden">
         <div className="lattice-corner lattice-tl opacity-10" />
         <div className="lattice-corner lattice-br opacity-10" />
-        <div className="grid grid-cols-7 gap-1.5 mb-2">
+        <div className="grid grid-cols-7 gap-1 sm:gap-1.5 mb-2">
           {WEEK_HEAD.map(w => (
-            <div key={w} className="text-center text-[10px] tracking-widest font-bold opacity-40 py-1">周{w}</div>
+            <div key={w} className="text-center text-[9px] sm:text-[10px] tracking-widest font-bold opacity-40 py-1">周{w}</div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1.5">
+        <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
           {Array.from({ length: weekStart }).map((_, i) => <div key={`e${i}`} />)}
           {items.map(item => {
             const s = scoreStyle(item);
@@ -98,14 +98,14 @@ export default function ZeririSection() {
               <button
                 key={item.dateText}
                 onClick={() => setSelected(item)}
-                className={`p-2 border rounded-sm text-left transition-all hover:scale-[1.04] hover:shadow-md ${s.bg} ${s.border} ${selected?.dateText === item.dateText ? 'ring-2 ring-imperial-red/40' : ''}`}
+                className={`p-1 sm:p-2 border rounded-sm text-left transition-all hover:scale-[1.04] hover:shadow-md min-h-[52px] sm:min-h-0 ${s.bg} ${s.border} ${selected?.dateText === item.dateText ? 'ring-2 ring-imperial-red/40' : ''}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`text-sm font-bold ${s.text}`}>{item.dateText.split('-')[2]}</span>
-                  {item.isTop && <Sparkles className="w-3 h-3 text-imperial-red" />}
+                  <span className={`text-xs sm:text-sm font-bold ${s.text}`}>{item.dateText.split('-')[2]}</span>
+                  {item.isTop && <Sparkles className="w-3 h-3 text-imperial-red hidden sm:block" />}
                 </div>
-                <div className={`text-[9px] mt-0.5 ${s.text} opacity-70 font-serif-sc`}>{item.lunarDay}</div>
-                <div className={`text-[8px] ${s.text} opacity-50 font-mono`}>{item.ganZhi}</div>
+                <div className={`text-[9px] mt-0.5 ${s.text} opacity-70 font-serif-sc hidden sm:block`}>{item.lunarDay}</div>
+                <div className={`text-[8px] ${s.text} opacity-50 font-mono truncate`}>{item.ganZhi}</div>
                 <div className={`mt-1 text-[9px] font-bold ${item.suitable ? (item.isTop ? 'text-white' : 'text-[#2d5a27]') : 'text-ink-black/30'}`}>
                   {item.score}分
                 </div>
@@ -130,13 +130,13 @@ export default function ZeririSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 15 }}
-            className="scroll-surface p-8 relative overflow-hidden"
+            className="scroll-surface p-5 sm:p-8 relative overflow-hidden"
           >
             <div className="lattice-corner lattice-tl" />
             <div className="lattice-corner lattice-tr" />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-black/10 pb-5 mb-5">
-              <div className="flex items-center gap-5">
-                <div className="font-brush text-5xl text-ink-black">{selected.dateText.split('-')[2]}</div>
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="font-brush text-4xl sm:text-5xl text-ink-black">{selected.dateText.split('-')[2]}</div>
                 <div className="space-y-1">
                   <div className="text-sm font-bold tracking-widest">{selected.dateText} · {selected.ganZhi}日</div>
                   <div className="text-[10px] opacity-50 font-serif-sc">{selected.lunarText}</div>

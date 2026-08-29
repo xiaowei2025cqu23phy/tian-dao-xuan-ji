@@ -21,17 +21,17 @@ export default function AISettingsModal({ isOpen, onClose, config, onSave }: AIS
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-ink-black/60 backdrop-blur-sm overflow-y-auto">
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white border border-ink-black/10 w-full max-w-lg shadow-2xl relative overflow-hidden"
+        className="bg-white border border-ink-black/10 w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden"
       >
         <div className="lattice-corner lattice-tl opacity-10" />
         <div className="lattice-corner lattice-tr opacity-10" />
-        
-        <div className="p-6 border-b border-ink-black/5 flex items-center justify-between">
+
+        <div className="p-5 sm:p-6 border-b border-ink-black/5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <Settings className="w-5 h-5 text-imperial-red" />
             <div>
@@ -44,7 +44,7 @@ export default function AISettingsModal({ isOpen, onClose, config, onSave }: AIS
           </button>
         </div>
 
-        <div className="p-8 space-y-6 max-h-[60vh] overflow-y-auto">
+        <div className="p-5 sm:p-8 space-y-6 flex-1 min-h-0 overflow-y-auto custom-scrollbar">
           <div className="space-y-4">
             <div>
               <label className="text-[10px] font-bold text-ink-black/60 uppercase tracking-widest block mb-2 flex items-center gap-2">
@@ -118,7 +118,7 @@ export default function AISettingsModal({ isOpen, onClose, config, onSave }: AIS
           </div>
         </div>
 
-        <div className="p-6 border-t border-ink-black/5 bg-ink-black/[0.02] flex gap-3">
+        <div className="p-5 sm:p-6 border-t border-ink-black/5 bg-ink-black/[0.02] flex gap-3 shrink-0">
           <button
             onClick={onClose}
             className="flex-1 px-6 py-3 border border-ink-black/10 text-ink-black/60 text-[10px] tracking-widest uppercase hover:bg-white transition-all font-bold"
