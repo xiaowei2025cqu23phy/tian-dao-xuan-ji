@@ -192,7 +192,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                     type="date" 
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full bg-transparent p-1 text-sm text-ink-black focus:outline-none uppercase tracking-widest cursor-pointer"
+                    className="w-full min-w-0 bg-transparent p-1 text-base sm:text-sm text-ink-black focus:outline-none uppercase tracking-widest cursor-pointer"
                   />
                 </div>
               </div>
@@ -205,7 +205,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                     type="time" 
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full bg-transparent p-1 text-sm text-ink-black focus:outline-none tracking-widest cursor-pointer"
+                    className="w-full min-w-0 bg-transparent p-1 text-base sm:text-sm text-ink-black focus:outline-none tracking-widest cursor-pointer"
                   />
                 </div>
               </div>
@@ -315,7 +315,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                   )}
                 </div>
 
-                <div className="grid grid-cols-4 gap-1.5 sm:gap-3 md:gap-4 relative min-w-0">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3 md:gap-4 relative min-w-0">
                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
                       <div className="text-[180px] font-brush">命</div>
                    </div>

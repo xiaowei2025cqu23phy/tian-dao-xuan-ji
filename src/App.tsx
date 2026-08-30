@@ -117,28 +117,28 @@ export default function App() {
       <main className="w-full max-w-7xl flex-1 z-10 mb-20 px-2 sm:px-6 md:px-12">
         {/* Tab Navigation (Classical Style) */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12 mb-10 md:mb-16">
-          <div className="grid grid-cols-4 w-full p-2 sm:p-2.5 border border-ink-black/10 bg-white/50 shadow-2xl backdrop-blur-md relative group rounded-sm ring-1 ring-white/20 gap-1.5 sm:gap-0">
+          <div className="flex w-full max-w-full overflow-x-auto p-2 sm:p-2.5 border border-ink-black/10 bg-white/50 shadow-2xl backdrop-blur-md relative group rounded-sm ring-1 ring-white/20 gap-1.5 sm:gap-0 custom-scrollbar">
             <button
                onClick={() => setActiveTab('bazi')}
-               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'bazi' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`shrink-0 w-28 sm:w-44 md:w-64 py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'bazi' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               生辰八字
             </button>
             <button
                onClick={() => setActiveTab('iching')}
-               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'iching' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`shrink-0 w-28 sm:w-44 md:w-64 py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'iching' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               周易起卦
             </button>
             <button
                onClick={() => setActiveTab('hehun')}
-               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'hehun' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`shrink-0 w-28 sm:w-44 md:w-64 py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'hehun' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               合婚问姻
             </button>
             <button
                onClick={() => setActiveTab('zeri')}
-               className={`w-full py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'zeri' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
+               className={`shrink-0 w-28 sm:w-44 md:w-64 py-3.5 sm:py-5 transition-all text-xs sm:text-[15px] tracking-[0.15em] sm:tracking-[0.6em] font-bold relative z-10 whitespace-nowrap ${activeTab === 'zeri' ? 'bg-ink-black text-white shadow-2xl scale-[1.02]' : 'text-ink-black/45 hover:text-ink-black/75'}`}
             >
               择吉日
             </button>

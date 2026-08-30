@@ -25,7 +25,7 @@ function RelationBadge({ rel }: { rel: ShengXiaoRelation }) {
 
 function PersonCard({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <div className="scroll-surface p-6 space-y-4 relative overflow-hidden">
+    <div className="scroll-surface p-4 sm:p-6 space-y-4 relative overflow-hidden">
       <div className="lattice-corner lattice-tl opacity-10" />
       <div className="flex items-center gap-3">
         <div className="w-2 h-2 bg-imperial-red rotate-45" />
@@ -152,7 +152,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
 
       <AnimatePresence mode="wait">
         {mode === 'shengxiao' ? (
-          <motion.div key="sx" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid md:grid-cols-2 gap-8 items-start">
+          <motion.div key="sx" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid md:grid-cols-2 gap-5 sm:gap-8 items-start">
             {[
               { key: 'A', title: '甲方 · 命主', sx: sxA, setSx: setSxA, other: sxB },
               { key: 'B', title: '乙方 · 命主', sx: sxB, setSx: setSxB, other: sxA },
@@ -180,7 +180,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
             ))}
           </motion.div>
         ) : (
-          <motion.div key="bz" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid md:grid-cols-2 gap-8 items-start">
+          <motion.div key="bz" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid md:grid-cols-2 gap-5 sm:gap-8 items-start">
             {[
               { key: 'A', title: '甲方 · 生辰', date: dateA, setDate: setDateA, time: timeA, setTime: setTimeA, gender: genderA, setGender: setGenderA },
               { key: 'B', title: '乙方 · 生辰', date: dateB, setDate: setDateB, time: timeB, setTime: setTimeB, gender: genderB, setGender: setGenderB },

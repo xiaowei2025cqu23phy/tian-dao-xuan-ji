@@ -112,7 +112,7 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
   };
 
   return (
-    <section className="scroll-surface w-full max-w-7xl px-6 md:px-12 py-10 md:py-12 relative overflow-hidden z-10">
+    <section className="scroll-surface w-full max-w-7xl px-4 sm:px-6 md:px-12 py-6 sm:py-10 md:py-12 relative overflow-hidden z-10">
       <div className="lattice-corner lattice-tl opacity-10" />
       <div className="lattice-corner lattice-tr opacity-10" />
       <div className="lattice-corner lattice-bl opacity-10" />
@@ -127,8 +127,8 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
       <div className="grid lg:grid-cols-12 gap-10">
         {/* 左侧：日期主信息 + 今日卦签 */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="flex items-start gap-4">
-            <div className="text-6xl font-brush text-imperial-red leading-none">{data.dayGanZhi}</div>
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="text-5xl sm:text-6xl font-brush text-imperial-red leading-none">{data.dayGanZhi}</div>
             <div className="space-y-1 pt-1">
               <div className="text-lg font-bold tracking-widest">{data.lunarDate}</div>
               <div className="text-[10px] opacity-50 tracking-[0.3em] font-bold uppercase">
@@ -169,10 +169,10 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
               <Sparkles className="w-3.5 h-3.5 text-imperial-red" />
               <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-imperial-red">今日卦签 · DAILY QIAN</span>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="text-6xl font-calligraphy text-ink-black leading-none">{data.qian.symbol}</div>
-              <div className="space-y-1">
-                <div className="text-xl font-brush text-ink-black">第{data.qian.number}卦 · {data.qian.hexName}</div>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+              <div className="text-5xl sm:text-6xl font-calligraphy text-ink-black leading-none">{data.qian.symbol}</div>
+              <div className="space-y-1 min-w-0">
+                <div className="text-lg sm:text-xl font-brush text-ink-black break-words">第{data.qian.number}卦 · {data.qian.hexName}</div>
                 <p className="text-[11px] text-ink-black/60 font-serif-sc italic leading-relaxed">{data.qian.judgement}</p>
                 <p className="text-[10px] text-ink-black/45 font-serif-sc leading-relaxed">{data.qian.meaning}</p>
               </div>
