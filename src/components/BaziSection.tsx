@@ -975,8 +975,7 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
         )}
       </div>
 
-      <AnimatePresence>
-        {showInfo && createPortal(
+      {showInfo && createPortal(
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -1053,7 +1052,6 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
           </motion.div>,
           document.body,
         )}
-      </AnimatePresence>
     </div>
   );
 }
