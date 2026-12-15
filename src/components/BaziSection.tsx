@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { calculateBazi, BaziData } from '../lib/lunar-service';
 import { FIVE_ELEMENTS_ADVICE } from '../lib/bazi-data';
@@ -151,10 +152,10 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
   };
 
   return (
-    <div className="space-y-12">
-      <div className="grid md:grid-cols-12 gap-8 items-start">
+    <div className="space-y-8 sm:space-y-12">
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Input Card - Manuscript Style */}
-        <section className="md:col-span-4 space-y-6">
+        <section className="min-w-0 lg:col-span-4 space-y-6">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-2 h-2 border border-ink-black rotate-45" />
             <span className="text-[10px] uppercase tracking-widest opacity-60">生辰档案</span>
@@ -269,7 +270,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
         </section>
 
         {/* Results Section - Temple Display Style */}
-        <section className="md:col-span-8 flex flex-col min-h-[500px]">
+        <section className="min-w-0 lg:col-span-8 flex flex-col min-h-[320px] lg:min-h-[500px]">
           <div className="flex items-center gap-4 mb-6">
             <div className="w-2 h-2 border border-ink-black rotate-45" />
             <span className="text-[10px] uppercase tracking-widest opacity-60">命盘结果</span>
@@ -849,13 +850,13 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
               </div>
 
               {/* Follow up Input */}
-              <div className="pt-6 md:pt-8 border-t border-ink-black/20 flex flex-col sm:flex-row gap-3 sm:gap-6">
+              <div className="pt-6 md:pt-8 border-t border-ink-black/20 grid grid-cols-[1fr_auto] sm:flex gap-3 sm:gap-6">
                 <input
                   value={followUp}
                   onChange={(e) => setFollowUp(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleFollowUp()}
                   placeholder="若有不明之处，请先生指点..."
-                  className="flex-1 bg-transparent border-b border-ink-black/10 py-3 text-sm text-ink-black focus:outline-none focus:border-ink-black italic placeholder:opacity-20"
+                  className="col-span-2 sm:col-span-1 min-w-0 flex-1 bg-transparent border-b border-ink-black/10 py-3 text-base sm:text-sm text-ink-black focus:outline-none focus:border-ink-black italic placeholder:opacity-20"
                 />
                 <button
                   onClick={handleFollowUp}
@@ -975,20 +976,29 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
       </div>
 
       <AnimatePresence>
-        {showInfo && (
+        {showInfo && createPortal(
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="absolute inset-0 z-20 max-h-[85vh] bg-white/95 backdrop-blur-md p-3 sm:p-4 md:p-6 flex flex-col justify-start overflow-y-auto rounded-sm border border-imperial-red/20 shadow-2xl break-words"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[130] flex items-center justify-center bg-ink-black/45 p-3 sm:p-6 backdrop-blur-sm"
+            onClick={() => setShowInfo(false)}
           >
-            <button 
-              onClick={() => setShowInfo(false)}
-              className="absolute top-4 right-4 text-[9px] uppercase tracking-widest font-bold opacity-30 hover:opacity-100 p-2"
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.97 }}
+              className="relative w-full max-w-lg max-h-[85vh] bg-white/95 backdrop-blur-md p-5 sm:p-6 md:p-8 flex flex-col justify-start overflow-y-auto rounded-sm border border-imperial-red/20 shadow-2xl break-words"
+              onClick={(e) => e.stopPropagation()}
             >
-              关闭 ×
-            </button>
-            <div className="space-y-4 md:space-y-6 pt-4 min-w-0">
+              <button 
+                onClick={() => setShowInfo(false)}
+                className="absolute top-3 right-3 min-h-10 px-3 text-[10px] uppercase tracking-widest font-bold opacity-50 hover:opacity-100 hover:text-imperial-red"
+                aria-label="关闭柱详情"
+              >
+                关闭 ×
+              </button>
+              <div className="space-y-4 md:space-y-6 pt-8 min-w-0">
               <div className="border-b border-ink-black/5 pb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl font-brush text-imperial-red">{stem}</span>
@@ -1038,8 +1048,10 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
                   体现了该柱的独特【{label}】时空能量特征。
                 </div>
               </div>
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
+          </motion.div>,
+          document.body,
         )}
       </AnimatePresence>
     </div>

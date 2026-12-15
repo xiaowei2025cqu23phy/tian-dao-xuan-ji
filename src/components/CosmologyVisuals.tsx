@@ -142,7 +142,7 @@ export function BaguaCircle() {
                 {currentDetails.icon}
               </div>
               <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
                   <h4 className="text-sm font-brush text-imperial-red">{currentDetails.name}</h4>
                   <span className="text-[10px] bg-ink-black/5 px-2 py-0.5 text-ink-black/60 rounded-full">{currentDetails.element} ({currentDetails.nature})</span>
                   <span className="text-[9px] opacity-40 font-bold">{mode === 'pre' ? `先天 ${currentDetails.prePosition}` : `后天 ${currentDetails.postPosition}`}</span>
