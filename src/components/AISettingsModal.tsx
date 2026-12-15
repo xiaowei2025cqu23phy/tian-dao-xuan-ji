@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Settings, Shield, Key, Cpu, Globe } from 'lucide-react';
 import { AIConfig, AI_PROVIDERS, DEFAULT_AI_CONFIG } from '../services/aiService';
@@ -13,6 +13,20 @@ interface AISettingsModalProps {
 export default function AISettingsModal({ isOpen, onClose, config, onSave }: AISettingsModalProps) {
   const [localConfig, setLocalConfig] = useState<AIConfig>(config);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   const handleSave = () => {
     onSave(localConfig);
     onClose();
@@ -21,12 +35,12 @@ export default function AISettingsModal({ isOpen, onClose, config, onSave }: AIS
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-ink-black/60 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-ink-black/60 backdrop-blur-sm overflow-y-auto" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))', paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white border border-ink-black/10 w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden"
+        className="bg-white border border-ink-black/10 w-full max-w-lg max-h-[calc(100dvh-1.5rem)] flex flex-col shadow-2xl relative overflow-hidden"
       >
         <div className="lattice-corner lattice-tl opacity-10" />
         <div className="lattice-corner lattice-tr opacity-10" />

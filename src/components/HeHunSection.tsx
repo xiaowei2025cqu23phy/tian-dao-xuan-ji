@@ -14,8 +14,8 @@ function RelationBadge({ rel }: { rel: ShengXiaoRelation }) {
     '相害': 'bg-[#7c512d] text-white border-[#7c512d]',
   };
   return (
-    <div className="flex items-center gap-2">
-      <span className={`px-3 py-1 text-[11px] font-bold tracking-widest border rounded-sm ${styles[rel.type] || ''}`}>
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+      <span className={`self-start px-3 py-1 text-[11px] font-bold tracking-widest border rounded-sm ${styles[rel.type] || ''}`}>
         {rel.type}
       </span>
       <span className="text-[10px] text-ink-black/55 font-serif-sc italic leading-relaxed">{rel.desc}</span>
@@ -27,7 +27,7 @@ function PersonCard({ title, subtitle, children }: { title: string; subtitle: st
   return (
     <div className="scroll-surface p-4 sm:p-6 space-y-4 relative overflow-hidden">
       <div className="lattice-corner lattice-tl opacity-10" />
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="w-2 h-2 bg-imperial-red rotate-45" />
         <span className="text-[10px] uppercase tracking-widest font-bold opacity-60">{title}</span>
         <span className="text-[9px] opacity-30 italic">{subtitle}</span>
@@ -134,7 +134,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
           <h2 className="font-brush text-4xl text-ink-black tracking-[0.2em]">合婚问姻</h2>
           <p className="text-[11px] opacity-40 tracking-[0.3em] font-bold uppercase mt-2">MARRIAGE COMPATIBILITY · 天作之合</p>
         </div>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
           {([
             { id: 'shengxiao', label: '生肖合婚' },
             { id: 'bazi', label: '八字合婚' },
@@ -191,14 +191,14 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">出生日期</label>
                   <div className="flex items-center gap-3">
                     <CalendarDays className="w-4 h-4 opacity-30" />
-                    <input type="date" value={p.date} onChange={e => p.setDate(e.target.value)} className="w-full bg-transparent p-1 text-base sm:text-sm focus:outline-none cursor-pointer" />
+                    <input type="date" value={p.date} onChange={e => p.setDate(e.target.value)} className="w-full min-w-0 bg-transparent p-1 text-base sm:text-sm focus:outline-none cursor-pointer" />
                   </div>
                 </div>
                 <div className="border-b border-ink-black/15 pb-1">
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">出生时辰</label>
                   <div className="flex items-center gap-3">
                     <Clock className="w-4 h-4 opacity-30" />
-                    <input type="time" value={p.time} onChange={e => p.setTime(e.target.value)} className="w-full bg-transparent p-1 text-base sm:text-sm focus:outline-none cursor-pointer" />
+                    <input type="time" value={p.time} onChange={e => p.setTime(e.target.value)} className="w-full min-w-0 bg-transparent p-1 text-base sm:text-sm focus:outline-none cursor-pointer" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -227,7 +227,7 @@ export default function HeHunSection({ aiConfig }: { aiConfig: AIConfig }) {
         <button
           onClick={mode === 'shengxiao' ? () => handleShengXiao(sxA, sxB) : handleBaziCalc}
           disabled={mode === 'shengxiao' ? !sxA || !sxB : !dateA || !dateB}
-          className="px-10 sm:px-16 py-4 bg-imperial-red text-white text-[11px] tracking-[0.5em] font-bold uppercase hover:bg-ink-black transition-all disabled:opacity-25 shadow-2xl"
+          className="w-full sm:w-auto px-8 sm:px-16 py-4 bg-imperial-red text-white text-[11px] tracking-[0.3em] sm:tracking-[0.5em] font-bold uppercase hover:bg-ink-black transition-all disabled:opacity-25 shadow-2xl"
         >
           {mode === 'shengxiao' ? '合参生肖' : '排盘合婚'}
         </button>

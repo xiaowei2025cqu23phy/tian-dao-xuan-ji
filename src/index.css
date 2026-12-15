@@ -14,8 +14,17 @@
 }
 
 @layer base {
+  html {
+    min-width: 320px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply font-serif-sc overflow-x-hidden;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
     background-color: var(--color-paper);
     color: var(--color-ink-black);
     /* 本地生成宣纸纹理 + 淡墨晕染，不再依赖外部图片服务 */
@@ -25,6 +34,75 @@
       radial-gradient(ellipse at 8% 88%, rgba(28, 29, 33, 0.035) 0%, transparent 58%);
     background-size: 26px 26px, 100% 100%, 100% 100%;
     background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-imperial-red);
+    outline-offset: 3px;
+  }
+}
+
+/* 页面级安全区：兼顾手机刘海、Home 指示条与桌面端留白 */
+.app-shell {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(6rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding-top: max(1.5rem, env(safe-area-inset-top));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding-top: max(2rem, env(safe-area-inset-top));
+    padding-right: max(2rem, env(safe-area-inset-right));
+    padding-left: max(2rem, env(safe-area-inset-left));
+  }
+}
+
+/* iOS 输入框字号小于 16px 会自动放大页面，移动端统一防止缩放 */
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
