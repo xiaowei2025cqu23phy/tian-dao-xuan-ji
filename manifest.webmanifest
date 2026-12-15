@@ -1,1 +1,32 @@
-©²+¶v¦y×¬r¸©¶*'•©àÎ²Ö«¶êåşÇ(¥ïİŠÊek+-jwZ–‰Ş¢¸Ö­Š‰é¢»kj+i®)š¯&ÚrH+¢éİr‰h­öŸíçí…ér‰h­¯5Wâr‰ì²·?‰Ê'³øœ¢}}Ú™à²,Ş³_vÇ_v·*^Šf {úg‚›«¦‹j|¬­Ïâr‰ìş'(Ÿv¦x,‹7¬ç]±ç]­Ê—¢™¨ş™à¦êé¢ÇšŸ++søœ¢{?‰Ê'ç]©"Íë9×ly×kr¥è¦j¿¦x)ººh±éš²F›•
+{
+  "name": "å¤©é“ç„æœº Â· å‘½ç†ä¸å åœç³»ç»Ÿ",
+  "short_name": "å¤©é“ç„æœº",
+  "description": "å…«å­—æ’ç›˜ã€å‘¨æ˜“èµ·å¦ã€åˆå©šé—®å§»ã€æ‹©å‰æ—¥ä¸æ¯æ—¥é»„å†â€”â€”ä¸­åä¼ ç»Ÿå›½å­¦çš„æ•°å­—åŒ–æ¼”ç»",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf7ef",
+  "theme_color": "#a81f1f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
