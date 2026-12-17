@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Coins, Hash, Clock, Sparkles, Loader2, RefreshCw, Send, MessageSquare, BookOpen, Info, History, ArrowRight, Share2 } from 'lucide-react';
 import { interpretMetaphysics, AIConfig, QUESTION_CATEGORIES, ChatMessage } from '../services/aiService';
 import { GET_HEX_BY_BINARY, Hexagram, getMutualHexagram, getTiYong, HEXAGRAMS_DATA, getLineDetails, LineDetail, getOppositeHexagram, getInverseHexagram, TRIGRAM_NUM_TO_BINARY } from '../lib/iching-data';
 import { buildLiuYao, LiuYaoResult, LIU_QIN_COLORS } from '../lib/liuyao';
 import { Lunar } from 'lunar-javascript';
+import QuestionCategory from './QuestionCategory';
 import { SharePosterModal } from './SharePoster';
 import { HeTu, Luoshu, BaguaCircle } from './CosmologyVisuals';
 
@@ -58,7 +60,6 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
   const [view, setView] = useState<'divination' | 'theory' | 'history'>('divination');
   const [theoryTab, setTheoryTab] = useState<'hetu' | 'luoshu' | 'bagua' | 'hexagrams'>('bagua');
   const [selectedGalleryHex, setSelectedGalleryHex] = useState<Hexagram | null>(null);
-  const [activeLineIdx, setActiveLineIdx] = useState<number | null>(null);
   const [selectedLineIdx, setSelectedLineIdx] = useState<number | null>(null);
   const [history, setHistory] = useState<DivinationHistoryItem[]>([]);
   const [liuYao, setLiuYao] = useState<LiuYaoResult | null>(null);
@@ -389,25 +390,25 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
   };
 
   return (
-    <div className="space-y-8 md:space-y-12">
-      <div className="flex flex-wrap gap-2 sm:gap-4 mb-6 sm:mb-8">
+    <div className="space-y-5 sm:space-y-7">
+      <div className="grid grid-cols-3 sm:flex gap-2 sm:gap-3">
         <button 
           onClick={() => setView('divination')}
-          className={`px-4 sm:px-6 py-3 sm:py-2.5 text-xs tracking-widest border transition-all ${view === 'divination' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
+          className={`min-h-11 px-1 sm:px-6 text-[13px] tracking-wide sm:tracking-widest border transition-all ${view === 'divination' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
         >
           起卦占算
         </button>
         <button 
           onClick={() => setView('theory')}
-          className={`px-4 sm:px-6 py-3 sm:py-2.5 text-xs tracking-widest border transition-all ${view === 'theory' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
+          className={`min-h-11 px-1 sm:px-6 text-[13px] tracking-wide sm:tracking-widest border transition-all ${view === 'theory' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
         >
           易理图解
         </button>
         <button 
           onClick={() => setView('history')}
-          className={`px-4 sm:px-6 py-3 sm:py-2.5 text-xs tracking-widest border transition-all flex items-center gap-2 ${view === 'history' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
+          className={`min-h-11 px-1 sm:px-6 text-[13px] tracking-wide sm:tracking-widest border transition-all flex items-center justify-center gap-1.5 ${view === 'history' ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'bg-white/80 border-ink-black/40 text-ink-black/85 shadow-sm hover:border-ink-black/70 hover:text-ink-black'}`}
         >
-          <History className="w-3 h-3" />
+          <History className="hidden min-[360px]:block size-3.5" />
           历次占算
         </button>
       </div>
@@ -419,47 +420,30 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             initial={{ opacity: 0, y: 20 }} 
             animate={{ opacity: 1, y: 0 }} 
             exit={{ opacity: 0, y: -20 }}
-            className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+            className="tool-layout"
           >
-            {/* Interaction Side */}
-            <section className="min-w-0 lg:col-span-4 space-y-6">
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-[10px] border border-ink-black/40 px-2 py-0.5 whitespace-nowrap">起卦法门</span>
-                <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/40 to-transparent"></div>
-              </div>
+            <section className="min-w-0">
+              <h2 className="panel-title">起卦法门</h2>
+              <div className="scroll-surface p-4 sm:p-6 space-y-5">
+                <QuestionCategory value={selectedCategory} onChange={setSelectedCategory} />
 
-              <div className="scroll-surface p-4 sm:p-6 space-y-6">
                 <div>
-                  <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-3 font-bold">咨询范畴</label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-1">
-                    {QUESTION_CATEGORIES.map(cat => (
-                      <button
-                        key={cat.id}
-                        onClick={() => setSelectedCategory(cat.id)}
-                        className={`px-1 py-2 border text-[9px] tracking-tighter transition-all flex items-center gap-1 overflow-hidden whitespace-nowrap ${selectedCategory === cat.id ? 'bg-ink-black/10 border-ink-black text-ink-black font-bold' : 'border-ink-black/20 text-ink-black/65 hover:border-ink-black/40 hover:text-ink-black'}`}
-                      >
-                        {cat.label.split(' ')[0]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">心中所求</label>
+                  <label className="field-label" htmlFor="iching-question">心中所求</label>
                   <textarea
+                    id="iching-question"
                     value={customQuestion}
                     onChange={(e) => setCustomQuestion(e.target.value)}
                     placeholder="请输入您求签的具体事由..."
-                    className="w-full bg-ink-black/5 border border-ink-black/10 p-3 text-[10px] text-ink-black focus:outline-none focus:border-ink-black/30 h-20 resize-none placeholder:opacity-20"
+                    className="w-full bg-ink-black/[0.025] border border-ink-black/15 px-3 py-2 text-sm focus:border-ink-black/40 h-17 resize-y block placeholder:text-ink-black/50"
                   />
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
                   {(['coin', 'number', 'time', 'manual'] as const).map(m => (
                     <button
                       key={m}
                       onClick={() => { setMethod(m); reset(); }}
-                      className={`w-full px-4 py-3 border text-[10px] tracking-widest uppercase transition-all flex items-center justify-between ${method === m ? 'bg-ink-black text-white border-ink-black font-bold shadow-md' : 'border-ink-black/25 text-ink-black/80 hover:border-ink-black/50'}`}
+                      className={`w-full min-h-11 px-2 border text-[13px] tracking-widest transition-colors flex items-center justify-center ${method === m ? 'bg-ink-black text-white border-ink-black font-bold shadow-md' : 'border-ink-black/25 text-ink-black/80 hover:border-ink-black/50'}`}
                     >
                       <span className="flex items-center gap-2">
                         {m === 'coin' && <Coins className="w-3 h-3" />}
@@ -473,13 +457,13 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 </div>
               </div>
 
-              <div className="scroll-surface border border-ink-black/10 p-4 sm:p-8 flex flex-col items-center justify-center space-y-8 min-h-[300px] relative overflow-hidden">
+              <div className="scroll-surface mt-4 sm:mt-6 p-4 sm:p-6 flex flex-col items-center justify-center min-h-60 relative overflow-hidden">
                 <div className="lattice-corner lattice-tl scale-75 opacity-10" />
                 <div className="lattice-corner lattice-br scale-75 opacity-10" />
                 
                 {method === 'coin' && (
-                  <div className="relative z-10 space-y-12 flex flex-col items-center">
-                    <div className="flex gap-3 sm:gap-6 justify-center">
+                  <div className="relative z-10 space-y-6 flex flex-col items-center">
+                    <div className="flex gap-3 sm:gap-5 lg:gap-3 justify-center">
                       {[1, 2, 3].map(i => (
                         <motion.div
                           key={i}
@@ -504,7 +488,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                       <button
                         onClick={tossCoins}
                         disabled={lines.length >= 6 || status === 'tossing'}
-                        className="px-6 sm:px-12 py-4 min-h-12 bg-ink-black text-white text-[11px] tracking-[0.25em] sm:tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-20 shadow-2xl rounded-sm group relative overflow-hidden"
+                        className="px-6 sm:px-10 py-3 min-h-12 bg-ink-black text-white text-sm tracking-[0.25em] sm:tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-20 shadow-2xl rounded-sm group relative overflow-hidden"
                       >
                         <span className="relative z-10">{status === 'tossing' ? '演化中...' : lines.length >= 6 ? '起卦完毕' : '掷钱起卦'}</span>
                         <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform" />
@@ -555,7 +539,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                     </div>
                     <button
                       onClick={handleTimeDivination}
-                      className="px-6 sm:px-12 py-4 min-h-12 bg-ink-black text-white text-[11px] tracking-[0.25em] sm:tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all shadow-2xl"
+                      className="px-6 sm:px-10 py-3 min-h-12 bg-ink-black text-white text-sm tracking-[0.25em] sm:tracking-[0.4em] font-bold uppercase hover:bg-imperial-red transition-all shadow-2xl"
                     >
                       捕捉天时
                     </button>
@@ -574,7 +558,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                           setLines(initialLines);
                           calculateResult(initialLines);
                         }}
-                        className="text-[9px] px-3 py-1 border border-ink-black/20 hover:border-imperial-red transition-all uppercase tracking-widest"
+                        className="text-sm px-5 min-h-11 border border-ink-black/20 hover:border-imperial-red transition-all uppercase tracking-widest"
                       >
                          初始化
                       </button>
@@ -585,13 +569,9 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             </section>
 
             {/* Visual Side */}
-            <section className="min-w-0 lg:col-span-8 flex flex-col">
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-[10px] border border-ink-black/40 px-2 py-0.5 whitespace-nowrap">卦象演化</span>
-                <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/40 to-transparent"></div>
-              </div>
-
-              <div className="flex-1 scroll-surface border border-ink-black/10 p-4 sm:p-8 flex flex-col items-center relative overflow-hidden min-w-0">
+            <section className="min-w-0 flex flex-col">
+              <h2 className="panel-title">卦象演化</h2>
+              <div className="flex-1 scroll-surface @container p-4 sm:p-6 xl:p-8 flex flex-col items-center relative overflow-hidden min-w-0">
                 <div className="lattice-corner lattice-tl" />
                 <div className="lattice-corner lattice-tr" />
                 <div className="lattice-corner lattice-bl" />
@@ -599,7 +579,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 
                 <div className="brush-accent absolute left-4 bottom-4 text-8xl opacity-10">易</div>
                 
-                <div className="w-full flex flex-col sm:flex-row sm:justify-between items-start gap-4 mb-8 sm:mb-12 relative z-10 min-w-0">
+                <div className="w-full flex flex-col sm:flex-row sm:justify-between items-start gap-3 mb-4 relative z-10 min-w-0">
                    {hexagram ? (
                      <>
                        <div className="space-y-1">
@@ -612,154 +592,83 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                        </div>
                      </>
                    ) : (
-                     <div className="w-full text-center py-12 opacity-30 text-xs tracking-[0.3em] uppercase italic">祈请天地之机，方见卦象...</div>
+                     <div className="w-full text-center py-5 sm:py-10 text-ink-black/65 text-sm tracking-[0.3em] uppercase italic">祈请天地之机，方见卦象...</div>
                    )}
                 </div>
 
-                {/* Hexagram Representation */}
-                <div className="flex w-full flex-col-reverse gap-4 my-8 relative z-10">
-                   {[0,1,2,3,4,5].map(i => {
-                      const line = lines[i];
-                      return (
-                        <div key={i} className="relative h-2.5 w-full max-w-56 transition-all group">
+                {/* 留出独立的动爻按钮列，避免小屏上相邻两行的点击区域重叠。 */}
+                <div className="w-full max-w-80 my-auto">
+                  {[5, 4, 3, 2, 1, 0].map(i => {
+                    const line = lines[i];
+                    const label = ['初', '二', '三', '四', '五', '上'][i] + '爻';
+                    const manual = method === 'manual';
+                    return (
+                      <div key={i} className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-1">
+                        <span className="text-xs text-ink-black/60 text-center">{label}</span>
+                        <button
+                          aria-label={manual ? `切换${label}阴阳` : `查看${label}详情`}
+                          disabled={!manual && !hexagram}
+                          className="min-h-11 flex items-center hover:bg-ink-black/[0.03] disabled:cursor-default"
+                          onClick={() => manual ? toggleManualLine(i) : setSelectedLineIdx(i)}
+                        >
                           {line ? (
-                            <motion.div 
+                            <motion.span
                               initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
-                              className={`flex justify-between w-full h-full cursor-pointer transition-transform ${method === 'manual' ? 'hover:scale-y-150' : 'hover:scale-y-110'}`}
-                              onClick={() => {
-                                if (method === 'manual') {
-                                  toggleManualLine(i);
-                                } else {
-                                  setActiveLineIdx(activeLineIdx === i ? null : i);
-                                }
-                              }}
+                              className={`flex justify-between w-full h-2.5 ${line.isMoving ? 'text-imperial-red' : 'text-ink-black/85'}`}
                             >
-                               {line.type === 'yang' ? (
-                                 <div className={`w-full h-full ${line.isMoving ? 'bg-imperial-red shadow-[0_0_15px_rgba(139,28,28,0.2)]' : 'bg-ink-black/80'}`} />
-                               ) : (
-                                 <>
-                                  <div className={`w-[45%] h-full ${line.isMoving ? 'bg-imperial-red shadow-[0_0_15px_rgba(139,28,28,0.2)]' : 'bg-ink-black/80'}`} />
-                                  <div className={`w-[45%] h-full ${line.isMoving ? 'bg-imperial-red shadow-[0_0_15px_rgba(139,28,28,0.2)]' : 'bg-ink-black/80'}`} />
-                                 </>
-                               )}
-                               
-                               <button 
-                                 onClick={(e) => { e.stopPropagation(); toggleMovingLine(i); }}
-                                 className={`absolute -right-8 min-h-8 min-w-8 transition-all ${line.isMoving ? 'text-imperial-red scale-110 opacity-100' : 'text-ink-black/40 opacity-100 sm:text-ink-black/10 sm:opacity-0 sm:group-hover:opacity-40'} text-sm font-bold`}
-                               >
-                                 {line.isMoving ? '变' : '动'}
-                               </button>
-
-                               {activeLineIdx === i && hexagram?.original?.lines?.[i] && (
-                                 <motion.div 
-                                   initial={{ opacity: 0, y: -8 }}
-                                   animate={{ opacity: 1, y: 0 }}
-                                   className="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-white/95 backdrop-blur-sm border border-imperial-red/20 p-4 shadow-xl z-50 w-[min(18rem,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto flex flex-col gap-3"
-                                 >
-                                    <div className="flex items-center justify-between border-b border-imperial-red/10 pb-1">
-                                      <div className="text-[9px] uppercase tracking-widest text-imperial-red font-bold">
-                                        {['初', '二', '三', '四', '五', '上'][i]}爻辞
-                                      </div>
-                                      <button 
-                                        onClick={(e) => { e.stopPropagation(); setSelectedLineIdx(i); }}
-                                        className="text-[8px] px-1.5 py-0.5 border border-imperial-red/30 text-imperial-red hover:bg-imperial-red hover:text-white transition-all uppercase tracking-tighter font-bold"
-                                      >
-                                        阅读更多 READ MORE
-                                      </button>
-                                    </div>
-                                    <p className="text-[11px] text-ink-black/70 leading-relaxed font-serif-sc italic">
-                                      {hexagram.original.lines[i]}
-                                    </p>
-                                 </motion.div>
-                               )}
-                            </motion.div>
-                          ) : (
-                            <div 
-                              className={`w-full h-[1px] bg-ink-black/10 mt-1 ${method === 'manual' ? 'cursor-pointer hover:bg-imperial-red/20' : ''}`}
-                              onClick={() => method === 'manual' && toggleManualLine(i)}
-                            />
-                          )}
-                        </div>
-                      )
-                   })}
+                              {line.type === 'yang' ? (
+                                <span className="w-full bg-current" />
+                              ) : (
+                                <>
+                                  <span className="w-[45%] bg-current" />
+                                  <span className="w-[45%] bg-current" />
+                                </>
+                              )}
+                            </motion.span>
+                          ) : <span className="w-full h-px bg-ink-black/15" />}
+                        </button>
+                        {line && (
+                          <button
+                            aria-label={`切换${label}动静`}
+                            aria-pressed={line.isMoving}
+                            disabled={!hexagram}
+                            onClick={() => toggleMovingLine(i)}
+                            className="size-11 text-sm font-bold text-ink-black/60 hover:bg-imperial-red/5 aria-pressed:text-imperial-red disabled:opacity-40"
+                          >
+                            {line.isMoving ? '变' : '动'}
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <AnimatePresence>
                   {hexagram && (
                     <motion.div 
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                      className="mt-8 w-full pt-8 border-t border-ink-black/5 space-y-4 relative z-10"
+                      className="mt-4 w-full pt-5 border-t border-ink-black/5 space-y-4 relative z-10"
                     >
-                      {/* Analysis Grid */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div className="bg-imperial-red/[0.02] border border-imperial-red/10 p-3 group hover:bg-imperial-red/[0.04] transition-all relative">
-                           <div className="flex justify-between items-center mb-1">
-                             <span className="text-[8px] uppercase tracking-widest opacity-40 font-bold">变卦 (Bian)</span>
-                             <span className="text-[8px] border border-imperial-red/20 px-1 text-imperial-red">后期/结局</span>
-                           </div>
-                           <div className="flex items-end justify-between">
-                             <span className="text-xl font-brush text-imperial-red">{hexagram.changed?.name || '无'}</span>
-                             {hexagram.changed && <MiniHexagram binary={hexagram.changed.binary} color="#8b1c1c" />}
-                           </div>
-                           <p className="text-[8px] text-ink-black/40 mt-1 line-clamp-1">{hexagram.changed?.meaning || '保持现状'}</p>
-                           
-                           {/* Explanation Tooltip */}
-                           <div className="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col p-2 z-20 pointer-events-none">
-                             <span className="text-[7px] text-imperial-red font-bold uppercase tracking-tighter mb-1">演化逻辑 DERIVATION</span>
-                             <p className="text-[8px] text-ink-black/80 leading-tight">由本卦动爻(6/9)阴阳翻转产生。代表事物的发展、结果与终局。体用关系中，若变卦克体则终局不利。</p>
-                           </div>
-                        </div>
-
-                        <div className="bg-ink-black/[0.02] border border-ink-black/5 p-3 group hover:bg-ink-black/[0.04] transition-all relative">
-                           <div className="flex justify-between items-center mb-1">
-                             <span className="text-[8px] uppercase tracking-widest opacity-40 font-bold">互卦 (Hu)</span>
-                             <span className="text-[8px] border border-ink-black/10 px-1 text-ink-black/20">过程/隐机</span>
-                           </div>
-                           <div className="flex items-end justify-between">
-                             <span className="text-xl font-brush text-ink-black">{hexagram.mutual.name}</span>
-                             <MiniHexagram binary={hexagram.mutual.binary} />
-                           </div>
-                           <p className="text-[8px] text-ink-black/40 mt-1 line-clamp-1">{hexagram.mutual.meaning}</p>
-
-                           <div className="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col p-2 z-20 pointer-events-none">
-                             <span className="text-[7px] text-ink-black/60 font-bold uppercase tracking-tighter mb-1">演化逻辑 DERIVATION</span>
-                             <p className="text-[8px] text-ink-black/80 leading-tight">取本卦二三四爻为下，三四五爻为上。代表事物内在的复杂交互、中间过程或不为人知的隐忧。</p>
-                           </div>
-                        </div>
-
-                        <div className="bg-ink-black/[0.02] border border-ink-black/5 p-3 group hover:bg-ink-black/[0.04] transition-all relative">
-                           <div className="flex justify-between items-center mb-1">
-                             <span className="text-[8px] uppercase tracking-widest opacity-40 font-bold">错卦 (Cuo)</span>
-                             <span className="text-[8px] border border-ink-black/10 px-1 text-ink-black/20">对立/观察</span>
-                           </div>
-                           <div className="flex items-end justify-between">
-                             <span className="text-xl font-brush text-ink-black">{hexagram.opposite?.name}</span>
-                             {hexagram.opposite && <MiniHexagram binary={hexagram.opposite.binary} />}
-                           </div>
-                           <p className="text-[8px] text-ink-black/40 mt-1 line-clamp-1">{hexagram.opposite?.meaning}</p>
-
-                           <div className="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col p-2 z-20 pointer-events-none">
-                             <span className="text-[7px] text-ink-black/60 font-bold uppercase tracking-tighter mb-1">演化逻辑 DERIVATION</span>
-                             <p className="text-[8px] text-ink-black/80 leading-tight">将本卦六爻阴阳全反。从对立面观察，寻求“旁观者清”的平衡，揭示事物由于阴阳极致转化而呈现的另一种可能性。</p>
-                           </div>
-                        </div>
-
-                        <div className="bg-ink-black/[0.02] border border-ink-black/5 p-3 group hover:bg-ink-black/[0.04] transition-all relative">
-                           <div className="flex justify-between items-center mb-1">
-                             <span className="text-[8px] uppercase tracking-widest opacity-40 font-bold">综卦 (Zong)</span>
-                             <span className="text-[8px] border border-ink-black/10 px-1 text-ink-black/20">反向/立场</span>
-                           </div>
-                           <div className="flex items-end justify-between">
-                             <span className="text-xl font-brush text-ink-black">{hexagram.inverse?.name}</span>
-                             {hexagram.inverse && <MiniHexagram binary={hexagram.inverse.binary} />}
-                           </div>
-                           <p className="text-[8px] text-ink-black/40 mt-1 line-clamp-1">{hexagram.inverse?.meaning}</p>
-
-                           <div className="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col p-2 z-20 pointer-events-none">
-                             <span className="text-[7px] text-ink-black/60 font-bold uppercase tracking-tighter mb-1">演化逻辑 DERIVATION</span>
-                             <p className="text-[8px] text-ink-black/80 leading-tight">将本卦上下颠倒旋转。代表从对方的立场、相反的视角看待当前局势，反映事物作为命运共同体的一体两面。</p>
-                           </div>
-                        </div>
+                      <div className="grid grid-cols-2 @2xl:grid-cols-4 gap-2 @sm:gap-3">
+                        {[
+                          { label: '变卦', hint: '后期/结局', hex: hexagram.changed, desc: '由本卦动爻（6、9）阴阳翻转产生。代表事物的发展、结果与终局。体用关系中，若变卦克体则终局不利。' },
+                          { label: '互卦', hint: '过程/隐机', hex: hexagram.mutual, desc: '取本卦二三四爻为下，三四五爻为上。代表事物内在的复杂交互、中间过程或不为人知的隐忧。' },
+                          { label: '错卦', hint: '对立/观察', hex: hexagram.opposite, desc: '将本卦六爻阴阳全反。从对立面观察，寻求“旁观者清”的平衡，揭示事物由于阴阳极致转化而呈现的另一种可能性。' },
+                          { label: '综卦', hint: '反向/立场', hex: hexagram.inverse, desc: '将本卦上下颠倒旋转。代表从对方的立场、相反的视角看待当前局势，反映事物作为命运共同体的一体两面。' },
+                        ].map(({ label, hint, hex, desc }) => (
+                          <details key={label} className="border border-ink-black/10 p-2 @sm:p-3 rounded-sm first:bg-imperial-red/[0.03] first:text-imperial-red open:border-imperial-red/40">
+                            <summary className="cursor-pointer text-xs">
+                              <span className="font-bold">{label}</span>
+                              <span className="ml-1 text-[11px] opacity-75">{hint}</span>
+                              <span className="flex items-center justify-between my-2 text-xl font-brush">
+                                {hex?.name || '无'}
+                                {hex && <MiniHexagram binary={hex.binary} color={label === '变卦' ? '#8b1c1c' : undefined} />}
+                              </span>
+                              <span className="line-clamp-2 text-ink-black/70">{hex?.meaning || '保持现状'}</span>
+                            </summary>
+                            <p className="mt-2 text-xs leading-relaxed text-ink-black/80">{desc}</p>
+                          </details>
+                        ))}
                       </div>
 
                         <div className="bg-white/60 border-2 border-ink-black/5 p-4 sm:p-6 space-y-6 shadow-xl relative overflow-hidden">
@@ -797,7 +706,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                whileHover={{ scale: 1.05 }}
                                className="flex flex-col items-center gap-3 z-10"
                              >
-                               <span className="text-[8px] uppercase tracking-[0.2em] opacity-40 font-bold mb-1">主方 / 我 / 体 (TI)</span>
+                               <span className="text-[11px] uppercase tracking-wider text-ink-black/65 font-bold mb-1">主方 / 我 / 体 (TI)</span>
                                <div className={`w-20 h-20 rounded-full border-2 flex flex-col items-center justify-center bg-white shadow-2xl transition-colors duration-500 ${
                                  hexagram.tiYong.tiElement === '金' ? 'border-yellow-600 shadow-yellow-600/10' :
                                  hexagram.tiYong.tiElement === '木' ? 'border-green-700 shadow-green-700/10' :
@@ -828,7 +737,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                   <span className="text-[10px] text-imperial-red font-bold">{hexagram.tiYong.relative}</span>
                                   <div className="w-[1px] h-3 bg-ink-black/10" />
                                   <div className="flex items-center gap-1">
-                                    <span className="text-[9px] text-ink-black/40 uppercase tracking-tighter">Interaction</span>
+                                    <span className="text-[11px] text-ink-black/65 uppercase tracking-tighter">Interaction</span>
                                     {hexagram.tiYong.relation.includes('生') ? (
                                       <RefreshCw className="w-3 h-3 text-green-600 animate-spin-slow" />
                                     ) : hexagram.tiYong.relation.includes('克') ? (
@@ -853,7 +762,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                whileHover={{ scale: 1.05 }}
                                className="flex flex-col items-center gap-3 z-10"
                              >
-                               <span className="text-[8px] uppercase tracking-[0.2em] opacity-40 font-bold mb-1">客方 / 事 / 用 (YONG)</span>
+                               <span className="text-[11px] uppercase tracking-wider text-ink-black/65 font-bold mb-1">客方 / 事 / 用 (YONG)</span>
                                <div className={`w-20 h-20 rounded-full border-2 flex flex-col items-center justify-center bg-white shadow-2xl transition-colors duration-500 ${
                                  hexagram.tiYong.yongElement === '金' ? 'border-yellow-600 shadow-yellow-600/10' :
                                  hexagram.tiYong.yongElement === '木' ? 'border-green-700 shadow-green-700/10' :
@@ -921,7 +830,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                    <div className="flex flex-wrap items-center gap-3">
                                      <span className="text-[12px] font-bold font-brush text-imperial-red">第{['初', '二', '三', '四', '五', '上'][i]}爻 · {l.type === 'yin' ? '老阴' : '老阳'}动</span>
                                      <div className="flex items-center gap-2 px-2 py-0.5 bg-ink-black/5 rounded-full">
-                                       <span className="text-[9px] text-ink-black/40 uppercase">位:</span>
+                                       <span className="text-[11px] text-ink-black/65 uppercase">位:</span>
                                        <span className="text-[9px] font-bold text-ink-black/60">
                                           {i === 0 ? '初起' : i === 4 ? '尊位' : i === 5 ? '穷尽' : '中轴'}
                                        </span>
@@ -948,7 +857,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                      
                                      <div className="p-3 bg-imperial-red/[0.03] border border-imperial-red/10 rounded-sm">
                                        <span className="text-[8px] uppercase tracking-widest text-imperial-red/60 block mb-1 font-bold">变易逻辑</span>
-                                       <p className="text-[10px] text-ink-black/80 leading-relaxed truncate">
+                                       <p className="text-[10px] text-ink-black/80 leading-relaxed">
                                          从《{hexagram.original.name}》向《{hexagram.changed?.name}》演化。
                                        </p>
                                        <div className="mt-1 text-[9px] text-imperial-red italic">
@@ -986,9 +895,9 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                 <span className="text-[9px] font-bold tracking-widest text-ink-black/45">{l.liuShen}</span>
                                 <span className="font-mono font-bold text-ink-black/80">{l.ganZhi}</span>
                                 <span className="col-start-3 row-start-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 sm:contents">
-                                  <span className="text-[9px] text-ink-black/40 sm:w-6">{l.element}</span>
+                                  <span className="text-[11px] text-ink-black/65 sm:w-6">{l.element}</span>
                                   <span className={`font-bold ${LIU_QIN_COLORS[l.liuQin] || 'text-ink-black'} sm:w-12`}>{l.liuQin}</span>
-                                  <span className="text-[9px] text-ink-black/35 sm:w-8">{l.name}爻</span>
+                                  <span className="text-[11px] text-ink-black/65 sm:w-8">{l.name}爻</span>
                                   <span className="hidden sm:inline sm:flex-1 sm:text-center sm:text-sm">{l.type === 'yang' ? '⚊' : '⚋'}</span>
                                 </span>
                                 <span className="col-start-4 row-start-1 sm:col-auto sm:row-auto sm:w-16 flex justify-end gap-1.5">
@@ -999,7 +908,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                               </div>
                             ))}
                           </div>
-                          <p className="text-[9px] text-ink-black/35 italic font-serif-sc leading-relaxed">
+                          <p className="text-[11px] text-ink-black/65 italic font-serif-sc leading-relaxed">
                             纳甲筮法：以卦宫五行为“我”论六亲（生我为父母、同我为兄弟、我生为子孙、我克为妻财、克我为官鬼）；六神依起卦日天干定初爻，依次青龙、朱雀、勾陈、腾蛇、白虎、玄武。
                           </p>
                         </div>
@@ -1060,7 +969,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                   <span className="text-[9px] uppercase tracking-[0.2em] font-bold opacity-40 block mb-2">变卦卦辞 JUDGEMENT</span>
                                   <p className="text-[12px] font-serif-sc leading-relaxed italic text-ink-black/80">{hexagram.changed.judgement}</p>
                                   <div className="mt-2 pt-2 border-t border-ink-black/5">
-                                    <span className="text-[8px] uppercase tracking-tighter text-ink-black/30 block mb-1">结果定性</span>
+                                    <span className="text-[11px] text-ink-black/70 block mb-1">结果定性</span>
                                     <p className="text-[10px] text-ink-black/60">{hexagram.changed.meaning.split('。')[0]}，此谓之“果”。</p>
                                   </div>
                                 </div>
@@ -1068,7 +977,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                   <span className="text-[9px] uppercase tracking-[0.2em] font-bold opacity-40 block mb-2">变卦大象 IMAGERY</span>
                                   <p className="text-[12px] font-serif-sc leading-relaxed italic text-ink-black/80">{hexagram.changed.meaning}</p>
                                   <div className="mt-2 pt-2 border-t border-ink-black/5">
-                                    <span className="text-[8px] uppercase tracking-tighter text-ink-black/30 block mb-1">应效之道</span>
+                                    <span className="text-[11px] text-ink-black/70 block mb-1">应效之道</span>
                                     <p className="text-[10px] text-ink-black/60">取其“{hexagram.changed.meaning.match(/象曰：(.*)/)?.[1]?.split('，')?.[1]}”之势而行。</p>
                                   </div>
                                 </div>
@@ -1122,7 +1031,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                   {hexagram.tiYong.relation.includes('吉') ? (hexagram.tiYong.relation.includes('大') ? '大吉大利' : '中平偏吉') : 
                                    hexagram.tiYong.relation.includes('凶') ? '时运不济' : '中正平稳'}
                                 </div>
-                                <div className="text-[9px] text-white/20 font-medium">SYNTHESIZED RATING</div>
+                                <div className="text-xs text-white/75 font-medium">SYNTHESIZED RATING</div>
                               </div>
                             </div>
                           </div>
@@ -1141,8 +1050,8 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                                     <div key={idx} className="flex items-start gap-3 border-l border-white/10 pl-3 py-1">
                                       <div className="w-1.5 h-1.5 rounded-full bg-imperial-red mt-1" />
                                       <div>
-                                        <div className="text-[10px] text-white/40 font-bold">{item.label}：<span className="text-white/80">{item.value}</span></div>
-                                        <p className="text-[9px] text-white/20 leading-tight">{item.sub}</p>
+                                        <div className="text-xs text-white/75 font-bold">{item.label}：<span className="text-white/80">{item.value}</span></div>
+                                        <p className="text-xs text-white/75 leading-tight">{item.sub}</p>
                                       </div>
                                     </div>
                                   ))}
@@ -1151,11 +1060,11 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                             </div>
 
                             <div className="bg-white/[0.03] p-5 border border-white/10 rounded-sm relative">
-                              <div className="absolute -top-3 -right-3">
+                              <div aria-hidden="true" className="absolute top-2 right-2 size-14 grid place-items-center">
                                 <motion.div 
                                   animate={{ rotate: 360 }}
                                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                                  className="text-3xl opacity-10"
+                                  className="text-3xl opacity-10 leading-none"
                                 >
                                   ☯️
                                 </motion.div>
@@ -1180,23 +1089,23 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                         </div>
 
                       {!chatHistory.length && (
-                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+                        <div className="grid grid-cols-2 sm:flex gap-3 pt-4">
                           <button
                             onClick={handleAIInterpret}
                             disabled={aiLoading}
-                            className="flex-1 py-5 bg-ink-black text-white text-[11px] tracking-[0.4em] font-bold flex items-center justify-center gap-3 hover:bg-imperial-red transition-all shadow-2xl rounded-sm"
+                            className="col-span-2 flex-1 py-4 bg-ink-black text-white text-[11px] tracking-[0.4em] font-bold flex items-center justify-center gap-3 hover:bg-imperial-red transition-all shadow-2xl rounded-sm"
                           >
                             {aiLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
                             开启深度卦解
                           </button>
                           <button
                             onClick={() => setShowPoster(true)}
-                            className="px-5 border border-ink-black/25 text-ink-black/75 hover:border-imperial-red hover:text-imperial-red transition-all flex items-center gap-2 text-[10px] font-bold tracking-widest"
+                            className="px-3 min-h-11 justify-center border border-ink-black/25 text-ink-black/75 hover:border-imperial-red hover:text-imperial-red transition-all flex items-center gap-2 text-[10px] font-bold tracking-widest"
                             title="生成分享海报"
                           >
                             <Share2 className="w-4 h-4" /> 分享
                           </button>
-                          <button onClick={reset} className="px-6 border border-ink-black/20 hover:border-imperial-red transition-all text-ink-black/40 hover:text-imperial-red group">
+                          <button onClick={reset} aria-label="重置起卦" className="min-h-11 grid place-items-center px-6 border border-ink-black/20 hover:border-imperial-red transition-all text-ink-black/40 hover:text-imperial-red group">
                              <RefreshCw className="w-5 h-5 group-hover:rotate-180 transition-transform duration-500" />
                           </button>
                         </div>
@@ -1218,9 +1127,9 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             <div className="lattice-corner lattice-tl" />
             <div className="lattice-corner lattice-tr" />
             
-            <div className="flex flex-col md:flex-row gap-12">
-               <div className="md:w-1/3 space-y-8">
-                  <div className="flex flex-col gap-2">
+            <div className="flex flex-col md:flex-row gap-5 md:gap-8">
+               <div className="md:w-1/3 md:max-w-72 space-y-5">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-1 gap-2">
                     {([
                       { id: 'bagua', label: '先天八卦', icon: <Info className="w-4 h-4"/> },
                       { id: 'hexagrams', label: '六十四卦', icon: <BookOpen className="w-4 h-4"/> },
@@ -1230,7 +1139,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                       <button
                         key={tab.id}
                         onClick={() => setTheoryTab(tab.id)}
-                        className={`w-full px-5 py-5 flex items-center gap-4 border text-[12px] tracking-widest transition-all ${theoryTab === tab.id ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'border-ink-black/25 text-ink-black/80 hover:bg-ink-black/5'}`}
+                        className={`w-full px-2 min-h-11 md:px-5 md:py-4 flex justify-center md:justify-start items-center gap-2 border text-[12px] tracking-widest transition-all ${theoryTab === tab.id ? 'bg-ink-black text-white border-ink-black shadow-lg' : 'border-ink-black/25 text-ink-black/80 hover:bg-ink-black/5'}`}
                       >
                         {tab.icon} {tab.label}
                       </button>
@@ -1248,19 +1157,19 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                   </div>
                </div>
 
-               <div className="flex-1 flex items-center justify-center bg-paper/10 border border-ink-black/5 rounded-lg p-4 sm:p-12 ink-wash-gradient min-w-0">
+               <div className="flex-1 flex items-center justify-center bg-paper/10 border border-ink-black/5 rounded-lg p-2 sm:p-5 ink-wash-gradient min-w-0">
                   <AnimatePresence mode="wait">
                     {theoryTab === 'bagua' && <motion.div key="b" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><BaguaCircle /></motion.div>}
                     {theoryTab === 'hexagrams' && (
                       <motion.div key="hex" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="w-full">
-                        <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-2 sm:gap-3 max-h-[500px] overflow-y-auto px-1 sm:px-2 py-4 custom-scrollbar">
+                        <div className="grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-2 max-h-[min(65dvh,36rem)] overflow-y-auto px-1 py-4 custom-scrollbar">
                           {Object.keys(HEXAGRAMS_DATA).sort((a, b) => (HEXAGRAMS_DATA[a].number || 0) - (HEXAGRAMS_DATA[b].number || 0)).map(bin => {
                             const hex = GET_HEX_BY_BINARY(bin);
                             return (
                               <button
                                 key={bin}
                                 onClick={() => setSelectedGalleryHex(hex)}
-                                className="flex flex-col items-center p-3 border border-ink-black/5 bg-white/20 hover:bg-white/60 hover:border-imperial-red transition-all group rounded-sm"
+                                className="flex flex-col items-center px-1 py-3 border border-ink-black/10 bg-white/20 hover:bg-white/60 hover:border-imperial-red transition-all group rounded-sm"
                               >
                                 <span className="text-3xl font-calligraphy mb-1 group-hover:scale-110 transition-transform">{hex.symbol}</span>
                                 <span className="text-[10px] whitespace-nowrap opacity-60 font-bold">{hex.name}</span>
@@ -1326,23 +1235,23 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                       {item.hexagram.original.symbol}
                     </div>
                     
-                    <div className="flex-1 space-y-2">
-                      <div className="flex items-center justify-between">
+                    <div className="w-full min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap gap-2 items-center justify-between">
                         <div className="flex items-center gap-3">
                           <span className="text-lg font-brush">{item.hexagram.original.name}卦</span>
                           {item.hexagram.changed && <span className="text-[10px] bg-imperial-red/5 text-imperial-red px-2 py-0.5">之{item.hexagram.changed.name}卦</span>}
                         </div>
-                        <span className="text-[9px] opacity-30 font-bold font-mono">
+                        <span className="text-xs text-ink-black/65 font-mono">
                           {new Date(item.timestamp).toLocaleString()}
                         </span>
                       </div>
-                      <p className="text-[11px] opacity-60 leading-relaxed italic truncate max-w-md">
+                      <p className="text-sm text-ink-black/75 leading-relaxed line-clamp-2">
                         {item.question || `${QUESTION_CATEGORIES.find(c => c.id === item.category)?.label || '综合'}分析`}
                       </p>
                     </div>
 
-                    <div className="text-right opacity-0 group-hover:opacity-40 transition-opacity">
-                      <span className="text-[10px] uppercase tracking-widest font-bold">查看详情 REVEAL →</span>
+                    <div className="self-end sm:self-center text-right text-imperial-red/75 group-hover:text-imperial-red">
+                      <span className="text-xs tracking-widest font-bold">查看详情 →</span>
                     </div>
                   </motion.div>
                 ))}
@@ -1408,7 +1317,8 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                 <button
                   onClick={handleFollowUp}
                   disabled={aiLoading || !followUp.trim()}
-                  className="p-4 bg-ink-black text-white hover:bg-imperial-red transition-all disabled:opacity-20 shadow-xl"
+                  aria-label="发送追问"
+                  className="p-4 grid place-items-center bg-ink-black text-white hover:bg-imperial-red transition-all disabled:opacity-20 shadow-xl"
                 >
                   <Send className="w-5 h-5" />
                 </button>
@@ -1424,19 +1334,20 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
           </motion.div>
         )}
       </AnimatePresence>
-      <AnimatePresence>
+      {createPortal(<AnimatePresence>
         {selectedLineIdx !== null && hexagram && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-ink-black/40 backdrop-blur-sm"
+            className="modal-overlay z-[110] bg-ink-black/40"
             onClick={() => setSelectedLineIdx(null)}
           >
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="bg-paper p-4 sm:p-8 max-w-lg w-full max-h-[85vh] overflow-y-auto border border-imperial-red/20 shadow-2xl relative ink-wash-gradient"
+              role="dialog" aria-modal="true" aria-label="爻辞详情"
+              className="bg-paper p-4 sm:p-8 max-w-lg w-full border border-imperial-red/20 shadow-2xl relative ink-wash-gradient"
               onClick={e => e.stopPropagation()}
             >
               <div className="lattice-corner lattice-tl" />
@@ -1444,13 +1355,13 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
               
               <button 
                 onClick={() => setSelectedLineIdx(null)}
-                className="absolute top-3 right-3 sm:top-6 sm:right-6 min-h-10 px-2 text-[10px] uppercase tracking-widest opacity-50 hover:opacity-100 font-bold"
+                className="absolute z-10 top-2 right-2 sm:top-6 sm:right-6 min-h-11 px-2 text-[11px] tracking-wider opacity-75 hover:opacity-100 font-bold"
               >
                 关闭 CLOSE
               </button>
 
               <div className="space-y-8">
-                 <div className="flex flex-wrap items-baseline gap-2 sm:gap-4 border-b border-ink-black/10 pb-4">
+                 <div className="flex flex-wrap items-baseline pr-20 gap-2 sm:gap-4 border-b border-ink-black/10 pb-4">
                     <h2 className="text-2xl sm:text-4xl font-brush text-imperial-red">{hexagram.original.name}卦</h2>
                     <span className="text-xl font-brush opacity-60">· {['初', '二', '三', '四', '五', '上'][selectedLineIdx]}爻</span>
                  </div>
@@ -1462,7 +1373,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                    return (
                      <div className="space-y-6">
                        <div>
-                         <span className="text-[10px] uppercase tracking-widest font-bold opacity-30 block mb-2">爻辞原文 (Canonical Text)</span>
+                         <span className="text-xs tracking-wider text-ink-black/70 font-bold block mb-2">爻辞原文 (Canonical Text)</span>
                          <p className="text-sm font-serif-sc leading-relaxed bg-imperial-red/[0.03] p-4 border border-imperial-red/5 italic">
                            {details?.text}
                          </p>
@@ -1470,13 +1381,13 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
 
                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                          <div>
-                           <span className="text-[10px] uppercase tracking-widest font-bold opacity-30 block mb-2">爻位时位 (Position Context)</span>
+                           <span className="text-xs tracking-wider text-ink-black/70 font-bold block mb-2">爻位时位 (Position Context)</span>
                            <p className="text-[12px] leading-relaxed text-ink-black/70 font-serif-sc p-3 bg-ink-black/[0.02] border-l border-ink-black/10">
                              {details?.positionContext}
                            </p>
                          </div>
                          <div>
-                           <span className="text-[10px] uppercase tracking-widest font-bold opacity-30 block mb-2">卦象关联 (Hex Relationship)</span>
+                           <span className="text-xs tracking-wider text-ink-black/70 font-bold block mb-2">卦象关联 (Hex Relationship)</span>
                            <p className="text-[12px] leading-relaxed text-ink-black/70 font-serif-sc p-3 bg-ink-black/[0.02] border-l border-ink-black/10">
                              {details?.hexRelationship}
                            </p>
@@ -1488,24 +1399,24 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                            <div className="p-3 bg-imperial-red/[0.02] border-l-2 border-imperial-red/20 space-y-1">
                              <span className="text-[8px] font-bold text-imperial-red uppercase tracking-wider">先天八卦 (Pre-heaven)</span>
-                             <p className="text-[11px] text-ink-black/70 font-serif-sc leading-relaxed truncate">{details?.preBagua}</p>
+                             <p className="text-[11px] text-ink-black/70 font-serif-sc leading-relaxed">{details?.preBagua}</p>
                            </div>
                            <div className="p-3 bg-ink-black/[0.04] border-l-2 border-ink-black/20 space-y-1">
                              <span className="text-[8px] font-bold text-ink-black/60 uppercase tracking-wider">后天八卦 (Post-heaven)</span>
-                             <p className="text-[11px] text-ink-black/70 font-serif-sc leading-relaxed truncate">{details?.postBagua}</p>
+                             <p className="text-[11px] text-ink-black/70 font-serif-sc leading-relaxed">{details?.postBagua}</p>
                            </div>
                          </div>
                        </div>
 
                        <div>
-                         <span className="text-[10px] uppercase tracking-widest font-bold opacity-30 block mb-2">易学典故 (Classical Allusion)</span>
+                         <span className="text-xs tracking-wider text-ink-black/70 font-bold block mb-2">易学典故 (Classical Allusion)</span>
                          <p className="text-[12px] leading-relaxed text-ink-black/70 font-serif-sc p-3 bg-ink-black/[0.02] border-l border-ink-black/10">
                            {details?.allusion}
                          </p>
                        </div>
 
                        <div>
-                         <span className="text-[10px] uppercase tracking-widest font-bold opacity-30 block mb-2">时位与变动影响 (Analysis & Impact)</span>
+                         <span className="text-xs tracking-wider text-ink-black/70 font-bold block mb-2">时位与变动影响 (Analysis & Impact)</span>
                          <div className="text-[12px] leading-relaxed text-ink-black/70 font-serif-sc space-y-2">
                            {details?.analysis.split('[').map((part, i) => (
                              i === 0 ? <p key={i}>{part}</p> : 
@@ -1529,20 +1440,21 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
-      <AnimatePresence>
+      </AnimatePresence>, document.body)}
+      {createPortal(<AnimatePresence>
         {selectedGalleryHex && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink-black/40 backdrop-blur-sm"
+            className="modal-overlay z-[100] bg-ink-black/40"
             onClick={() => setSelectedGalleryHex(null)}
           >
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="bg-paper p-4 sm:p-8 max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-ink-black/20 shadow-2xl relative scroll-surface ink-wash-gradient"
+              role="dialog" aria-modal="true" aria-label="卦象详情"
+              className="bg-paper p-4 sm:p-8 max-w-2xl w-full border border-ink-black/20 shadow-2xl relative scroll-surface ink-wash-gradient"
               onClick={e => e.stopPropagation()}
             >
               <div className="lattice-corner lattice-tl" />
@@ -1550,7 +1462,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
               
               <button 
                 onClick={() => setSelectedGalleryHex(null)}
-                className="absolute top-3 right-3 sm:top-6 sm:right-6 min-h-10 px-2 text-[10px] uppercase tracking-widest opacity-50 hover:opacity-100 font-bold"
+                className="absolute z-10 top-2 right-2 sm:top-6 sm:right-6 min-h-11 px-2 text-[11px] tracking-wider opacity-75 hover:opacity-100 font-bold"
               >
                 关闭 CLOSE
               </button>
@@ -1576,7 +1488,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
 
                 <div className="flex-1 space-y-6">
                   <div>
-                    <h2 className="text-2xl sm:text-4xl font-brush mb-2">{selectedGalleryHex.name}卦</h2>
+                    <h2 className="text-2xl sm:text-4xl font-brush mb-2 sm:pr-20">{selectedGalleryHex.name}卦</h2>
                     <p className="text-xs opacity-50 font-bold uppercase tracking-widest">
                        {selectedGalleryHex.pinyin} | 第{selectedGalleryHex.number}卦
                     </p>
@@ -1589,8 +1501,8 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
                     </div>
                     
                     <div className="space-y-3">
-                      <span className="text-[10px] uppercase tracking-widest opacity-40 block">六爻爻辞 (点击爻辞展开)</span>
-                      <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                      <span className="text-[10px] uppercase tracking-widest opacity-40 block">六爻爻辞</span>
+                      <div className="space-y-2">
                         {selectedGalleryHex.lines?.map((line, i) => (
                           <div key={i} className="border-l-2 border-imperial-red/10 pl-4 py-1 hover:border-imperial-red/40 transition-colors cursor-help group">
                             <span className="text-[10px] font-bold text-imperial-red/60 group-hover:text-imperial-red block mb-1">
@@ -1609,7 +1521,7 @@ export default function IChingSection({ aiConfig }: { aiConfig: AIConfig }) {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
 
       {/* 卦象分享海报 */}
       <SharePosterModal

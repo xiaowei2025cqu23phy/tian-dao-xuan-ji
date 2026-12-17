@@ -24,6 +24,7 @@ Thumbs.db
 Desktop.ini
 
 # IDE / editor
+.workbuddy/
 .vscode/
 .idea/
 *.suo

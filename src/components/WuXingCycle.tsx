@@ -36,9 +36,9 @@ export function WuXingCycle({ elements, strengths }: WuXingProps) {
   const weakest = sorted[sorted.length - 1][0];
 
   return (
-    <div className="relative w-full aspect-square max-w-[400px] mx-auto bg-white/30 backdrop-blur-sm rounded-full border border-ink-black/5 shadow-inner p-8">
+    <div className="relative w-full aspect-square max-w-[400px] mx-auto mb-10 bg-white/30 backdrop-blur-sm rounded-full border border-ink-black/5 shadow-inner p-3 @2xl:p-5">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
-        <div className="text-[120px] font-brush">五行</div>
+        <div className="text-[clamp(4rem,17cqi,7rem)] font-brush">五行</div>
       </div>
 
       <svg viewBox="0 0 300 300" className="w-full h-full relative z-10 drop-shadow-sm">
@@ -220,14 +220,14 @@ export function WuXingCycle({ elements, strengths }: WuXingProps) {
         })}
       </svg>
 
-      <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-4 whitespace-nowrap">
+      <div className="absolute top-full mt-3 inset-x-0 flex justify-center gap-5">
         <div className="flex items-center gap-2">
           <div className="w-3 h-[1.5px] border-t border-dashed border-ink-black/40" />
-          <span className="text-[10px] tracking-widest opacity-40 uppercase font-bold">相生 (Generation)</span>
+          <span className="text-xs tracking-widest text-ink-black/70 font-bold">相生</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-[1px] bg-ink-black/10" />
-          <span className="text-[10px] tracking-widest opacity-40 uppercase font-bold">相克 (Control)</span>
+          <span className="text-xs tracking-widest text-ink-black/70 font-bold">相克</span>
         </div>
       </div>
     </div>

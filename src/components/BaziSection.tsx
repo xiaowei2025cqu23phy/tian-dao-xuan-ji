@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { calculateBazi, BaziData } from '../lib/lunar-service';
@@ -6,9 +6,11 @@ import { FIVE_ELEMENTS_ADVICE } from '../lib/bazi-data';
 import { getShenSha, ShenShaHit } from '../lib/shensha';
 import { calcXiYong, XiYongResult } from '../lib/xiyong';
 import { getTwelveLiuYue, getCurrentLiuYue, getTodayLiuRi, LiuYueInfo, LiuRiInfo } from '../lib/fortune-flow';
-import { Calendar, User, Info, Loader2, Sparkles, RefreshCw, Send, MessageSquare, BookOpen, Clock } from 'lucide-react';
+import { Calendar, Info, Loader2, Sparkles, RefreshCw, Send, MessageSquare, BookOpen, Clock } from 'lucide-react';
 import { interpretMetaphysics, getOfflineBaziAnalysis, AIConfig, ChatMessage, QUESTION_CATEGORIES } from '../services/aiService';
 
+import QuestionCategory from './QuestionCategory';
+import bagua from '../assets/bagua-earlier.svg';
 import { WuXingCycle } from './WuXingCycle';
 
 export default function BaziSection({ aiConfig }: { aiConfig: AIConfig }) {
@@ -30,6 +32,16 @@ export default function BaziSection({ aiConfig }: { aiConfig: AIConfig }) {
   const [liuRi, setLiuRi] = useState<LiuRiInfo | null>(null);
   const [dayunAI, setDayunAI] = useState('');
   const [dayunAILoading, setDayunAILoading] = useState(false);
+
+  const resultPanel = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!result || !resultPanel.current) return;
+    const { top } = resultPanel.current.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight * 0.6) {
+      resultPanel.current.scrollIntoView({ block: 'start' });
+    }
+  }, [result]);
 
   const handleCalculate = async () => {
     if (!date) return;
@@ -153,66 +165,44 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* Input Card - Manuscript Style */}
-        <section className="min-w-0 lg:col-span-4 space-y-6">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-2 h-2 border border-ink-black rotate-45" />
-            <span className="text-[10px] uppercase tracking-widest opacity-60">生辰档案</span>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/30 to-transparent"></div>
-          </div>
-          
-          <div className="scroll-surface p-4 md:p-8 space-y-6 md:space-y-8 relative overflow-hidden">
-            <div className="lattice-corner lattice-tl opacity-10" />
-            <div className="lattice-corner lattice-br opacity-10" />
-            
-            <div className="brush-accent absolute -right-2 -bottom-2 text-6xl">辰</div>
-            
-            <div className="space-y-6 relative z-10">
-              {/* Question Category Selection */}
-              <div>
-                <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-3 font-bold">咨询范畴</label>
-                <div className="grid grid-cols-2 gap-2">
-                  {QUESTION_CATEGORIES.map(cat => (
-                    <button
-                      key={cat.id}
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-2 py-2 border text-[9px] tracking-tighter transition-all flex items-center gap-1 ${selectedCategory === cat.id ? 'bg-ink-black text-white border-ink-black' : 'border-ink-black/20 text-ink-black/65 hover:border-ink-black/40 hover:text-ink-black'}`}
-                    >
-                      {cat.label.split(' ')[0]}
-                    </button>
-                  ))}
-                </div>
+      <div className="tool-layout">
+        <section className="min-w-0 flex flex-col">
+          <h2 className="panel-title">生辰档案</h2>
+          <div className="scroll-surface p-4 sm:p-6 relative overflow-hidden">
+            <div className="brush-accent absolute right-0 bottom-0 text-6xl">辰</div>
+            <div className="relative grid sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
+              <div className="sm:col-span-2 lg:col-span-1">
+                <QuestionCategory value={selectedCategory} onChange={setSelectedCategory} />
               </div>
 
               <div className="border-b border-ink-black/20 pb-1 focus-within:border-ink-black transition-all">
-                <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">出生日期</label>
+                <label className="field-label" htmlFor="birth-date">出生日期</label>
                 <div className="flex items-center gap-3">
                   <Calendar className="w-4 h-4 opacity-30 text-ink-black" />
                   <input 
-                    type="date" 
+                    id="birth-date" type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full min-w-0 bg-transparent p-1 text-base sm:text-sm text-ink-black focus:outline-none uppercase tracking-widest cursor-pointer"
+                    className="w-full min-h-11 min-w-0 bg-transparent px-1 text-base text-ink-black focus:outline-none uppercase tracking-widest cursor-pointer"
                   />
                 </div>
               </div>
 
               <div className="border-b border-ink-black/20 pb-1 focus-within:border-ink-black transition-all">
-                <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">生辰之时</label>
+                <label className="field-label" htmlFor="birth-time">生辰之时</label>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4 opacity-30 text-ink-black" />
                   <input 
-                    type="time" 
+                    id="birth-time" type="time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full min-w-0 bg-transparent p-1 text-base sm:text-sm text-ink-black focus:outline-none tracking-widest cursor-pointer"
+                    className="w-full min-h-11 min-w-0 bg-transparent px-1 text-base text-ink-black focus:outline-none tracking-widest cursor-pointer"
                   />
                 </div>
               </div>
 
-              <div className="pt-2">
-                <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-4 font-bold">性别乾坤</label>
+              <fieldset className="min-w-0">
+                <legend className="field-label">性别乾坤</legend>
                 <div className="grid grid-cols-2 gap-3">
                   {([
                     { key: 'male', label: '乾造 (男)' },
@@ -220,23 +210,24 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                   ] as const).map(g => (
                     <button 
                       key={g.key}
+                      aria-pressed={gender === g.key}
                       onClick={() => setGender(g.key)}
-                      className={`py-3 border text-[10px] tracking-widest transition-all ${gender === g.key ? 'bg-ink-black text-white border-ink-black font-bold shadow-lg' : 'border-ink-black/25 text-ink-black/75 hover:border-ink-black/50'}`}
+                      className={`min-h-11 border text-[13px] tracking-wider transition-colors ${gender === g.key ? 'bg-ink-black text-white border-ink-black font-bold shadow-lg' : 'border-ink-black/25 text-ink-black/75 hover:border-ink-black/50'}`}
                     >
                       {g.label}
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
-              {/* Custom Question Input */}
-              <div className="pt-2">
-                <label className="text-[9px] uppercase tracking-[0.3em] opacity-40 block mb-2 font-bold">心中所惑 (可选)</label>
+              <div>
+                <label className="field-label" htmlFor="bazi-question">心中所惑 (可选)</label>
                 <textarea
+                  id="bazi-question"
                   value={customQuestion}
                   onChange={(e) => setCustomQuestion(e.target.value)}
                   placeholder="请输入您的具体困惑..."
-                  className="w-full bg-ink-black/5 border border-ink-black/10 p-3 text-[10px] text-ink-black focus:outline-none focus:border-ink-black/30 h-20 resize-none placeholder:opacity-20"
+                  className="w-full bg-ink-black/[0.025] border border-ink-black/15 px-3 py-2 text-sm focus:border-ink-black/40 h-17 sm:h-12 lg:h-20 resize-y block placeholder:text-ink-black/50"
                 />
               </div>
             </div>
@@ -244,7 +235,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
             <button 
               onClick={handleCalculate}
               disabled={loading || !date}
-              className="w-full py-4 bg-imperial-red text-white text-[11px] tracking-[0.5em] font-bold uppercase hover:bg-ink-black transition-all disabled:opacity-20 relative group overflow-hidden shadow-xl"
+              className="w-full mt-5 min-h-12 bg-imperial-red text-white text-sm tracking-[0.35em] font-bold hover:bg-ink-black transition-colors disabled:bg-imperial-red/55 relative group overflow-hidden shadow-sm"
             >
               <span className="relative z-10">
                 {loading ? (
@@ -269,31 +260,24 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
           </div>
         </section>
 
-        {/* Results Section - Temple Display Style */}
-        <section className="min-w-0 lg:col-span-8 flex flex-col min-h-[320px] lg:min-h-[500px]">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-2 h-2 border border-ink-black rotate-45" />
-            <span className="text-[10px] uppercase tracking-widest opacity-60">命盘结果</span>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/30 to-transparent"></div>
-          </div>
+        <section ref={resultPanel} className={`min-w-0 flex-col scroll-mt-4 ${result ? 'flex' : 'hidden lg:flex'}`}>
+          <h2 className="panel-title">命盘结果</h2>
 
           <AnimatePresence mode="wait">
             {!result ? (
               <motion.div 
                 key="empty"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex-1 flex flex-col items-center justify-center scroll-surface p-4 md:p-12 opacity-30 italic text-xs space-y-6 text-center min-w-0"
+                className="flex-1 flex flex-col items-center justify-center scroll-surface p-6 text-ink-black/65 text-sm gap-8 text-center"
               >
-                <div className="w-16 h-16 border border-ink-black/20 flex items-center justify-center rotate-45">
-                  <User className="w-8 h-8 rotate-[-45deg] stroke-1" />
-                </div>
+                <img className="w-52 xl:w-60 opacity-20" src={bagua} alt="" />
                 <p className="tracking-[0.3em] uppercase">请输入生辰，以观天命之流向</p>
               </motion.div>
             ) : (
               <motion.div 
                 key="result"
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                className="scroll-surface p-4 md:p-12 relative space-y-8 md:space-y-12 overflow-hidden min-w-0"
+                className="scroll-surface @container p-3 sm:p-6 xl:p-8 relative space-y-7 sm:space-y-9 overflow-hidden min-w-0"
               >
                 <div className="lattice-corner lattice-tl" />
                 <div className="lattice-corner lattice-tr" />
@@ -303,20 +287,20 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                 <div className="brush-accent absolute right-4 md:right-10 top-20 text-7xl md:text-9xl">天</div>
                 <div className="brush-accent absolute left-4 md:left-10 bottom-20 text-7xl md:text-9xl">道</div>
 
-                <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <span className="text-[10px] px-2.5 py-1 bg-ink-black text-white font-bold tracking-[0.3em]">{gender === 'male' ? '乾造' : '坤造'}</span>
-                  <span className="text-[10px] px-2.5 py-1 border border-ink-black/10 font-bold tracking-[0.3em]">生肖 {result.shengXiao}</span>
-                  <span className="text-[10px] px-2.5 py-1 border border-ink-black/10 text-ink-black/60 font-bold tracking-[0.3em]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] px-2 py-1 bg-ink-black text-white font-bold tracking-[0.3em]">{gender === 'male' ? '乾造' : '坤造'}</span>
+                  <span className="text-[11px] px-2 py-1 border border-ink-black/10 font-bold tracking-[0.3em]">生肖 {result.shengXiao}</span>
+                  <span className="text-[11px] px-2 py-1 border border-ink-black/10 text-ink-black/60 font-bold tracking-[0.3em]">
                     日主 {result.dayMaster}{result.dayMasterElement}
                   </span>
                   {result.missingElements.length > 0 && (
-                    <span className="text-[10px] px-2.5 py-1 border border-imperial-red/20 text-imperial-red font-bold tracking-[0.2em]">
+                    <span className="text-[11px] px-2 py-1 border border-imperial-red/20 text-imperial-red font-bold tracking-[0.2em]">
                       缺 {result.missingElements.join('')}
                     </span>
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3 md:gap-4 relative min-w-0">
+                <div className="grid grid-cols-4 gap-1.5 @sm:gap-3 relative min-w-0">
                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
                       <div className="text-[180px] font-brush">命</div>
                    </div>
@@ -336,20 +320,20 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                 </div>
 
                 {/* Energy Landscape & Wu Xing Cycle */}
-                <div className="grid md:grid-cols-2 gap-12 pt-8 border-t border-ink-black/10">
+                <div className="grid grid-cols-1 @2xl:grid-cols-2 gap-7 pt-6 border-t border-ink-black/10">
                   <div className="space-y-8">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">五行能量分布 (Magnitude)</span>
+                      <span className="text-xs tracking-wider font-bold text-ink-black/75">五行能量分布 (Magnitude)</span>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                    <div className="grid grid-cols-5 gap-2">
                       {Object.entries(result.fiveElements).map(([key, value]) => {
                         const strength = result.monthCommand.strength[key];
                         const isStrong = strength === '旺' || strength === '相';
                         
                         return (
                           <div key={key} className="flex flex-col items-center group relative">
-                            <div className={`w-2 h-32 bg-ink-black/[0.03] relative overflow-hidden mb-3 rounded-full transition-all ${isStrong ? 'ring-1 ring-imperial-red/30' : ''}`}>
+                            <div className={`w-3 h-28 bg-ink-black/[0.03] relative overflow-hidden mb-3 rounded-full transition-all ${isStrong ? 'ring-1 ring-imperial-red/30' : ''}`}>
                               <motion.div 
                                 initial={{ height: 0 }} 
                                 animate={{ height: `${(Number(value)/8) * 100}%` }}
@@ -365,18 +349,18 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                             </div>
                             <div className="flex flex-col items-center gap-1">
                               <span className={`text-xs font-bold ${getElementColor(key)} tracking-widest`}>{key}</span>
-                              <span className={`text-[8px] font-bold px-1 rounded-full ${isStrong ? 'bg-imperial-red text-white' : 'opacity-30'}`}>
+                              <span className={`text-[11px] font-bold px-1 rounded-full ${isStrong ? 'bg-imperial-red text-white' : 'text-ink-black/70'}`}>
                                 {strength || '平'}
                               </span>
                             </div>
-                            <div className="absolute -bottom-6 text-[8px] opacity-20 uppercase font-bold">{value}</div>
+                            <div className="text-xs text-ink-black/70 mt-1 font-bold">{value}</div>
                           </div>
                         );
                       })}
                     </div>
                     
                     <div className="space-y-2">
-                       <span className="text-[9px] uppercase tracking-widest font-bold opacity-30 block">月令司令分析</span>
+                       <span className="text-xs tracking-wider font-bold text-ink-black/75 block">月令司令分析</span>
                        <div className="p-4 bg-imperial-red/[0.03] border border-imperial-red/10 rounded-sm leading-relaxed">
                          <p className="text-[11px] text-ink-black/70 italic font-serif-sc mb-3">
                            {result.monthCommand.impact}
@@ -392,7 +376,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                            </div>
                          </div>
                        </div>
-                       <div className="p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm italic text-[10px] text-ink-black/40 leading-relaxed font-serif-sc">
+                       <div className="p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm italic text-xs text-ink-black/70 leading-relaxed font-serif-sc">
                         能量守恒，共计八分。以此观命盘之强弱、寒暖、燥湿。高亮标识为月令所秉之气，能量更为活跃。
                       </div>
                     </div>
@@ -401,19 +385,19 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                   <div className="flex flex-col">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">五行生克流动 (Relational Flow)</span>
+                      <span className="text-xs tracking-wider font-bold text-ink-black/75">五行生克流动 (Relational Flow)</span>
                     </div>
                     <WuXingCycle elements={result.fiveElements} strengths={result.monthCommand.strength} />
                   </div>
                 </div>
 
                 {/* Five Elements & Pattern Correlation */}
-                <div className="pt-12 border-t border-ink-black/10">
+                <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                    <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">五行能量与格局关联 (Elemental Influence)</span>
+                    <span className="text-xs tracking-wider font-bold text-ink-black/75">五行能量与格局关联 (Elemental Influence)</span>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3">
                     {Object.entries(ELEMENT_TRAITS).map(([el, trait]) => {
                       const strength = result.monthCommand.strength[el];
                       const isStrong = strength === '旺' || strength === '相';
@@ -437,7 +421,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                   <div className="pt-10 border-t border-ink-black/10">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">五行缺行与补益 (Elemental Deficiency)</span>
+                      <span className="text-xs tracking-wider font-bold text-ink-black/75">五行缺行与补益 (Elemental Deficiency)</span>
                     </div>
                     <div className="p-4 md:p-6 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm space-y-4">
                       <p className="text-[11px] text-ink-black/70 font-serif-sc leading-relaxed">
@@ -464,14 +448,14 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
 
                 {/* Bazi Structure Analysis */}
                 {result.structure && (
-                  <div className="pt-12 border-t border-ink-black/10">
+                  <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">格局简析 (Pattern Analysis)</span>
+                      <span className="text-xs tracking-wider font-bold text-ink-black/75">格局简析 (Pattern Analysis)</span>
                     </div>
                     
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                      <div className="lg:col-span-7 space-y-8">
+                    <div className="grid grid-cols-1 gap-5">
+                      <div className="space-y-5">
                         <div className="space-y-4">
                           <div className="flex items-center gap-4">
                             <div className="text-3xl md:text-5xl font-brush text-imperial-red break-words">{result.structure.name}</div>
@@ -506,7 +490,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                                   return (
                                     <div key={key} className="space-y-2">
                                       <div className="text-sm font-bold text-imperial-red">{info.title}</div>
-                                      <p className="text-[10px] text-ink-black/60 font-serif-sc leading-relaxed">
+                                      <p className="text-xs text-ink-black/70 font-serif-sc leading-relaxed">
                                         {info.desc}
                                       </p>
                                     </div>
@@ -533,7 +517,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                         </div>
                       </div>
 
-                      <div className="lg:col-span-5 w-full p-5 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm relative group overflow-hidden h-fit">
+                      <div className="w-full p-5 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm relative group overflow-hidden h-fit">
                         <div className="absolute top-0 right-0 p-2 opacity-5 group-hover:opacity-10 transition-opacity">
                           <BookOpen className="w-12 h-12" />
                         </div>
@@ -541,7 +525,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                         <div className="space-y-4">
                           <div>
                              <p className="text-[10px] text-ink-black/60 font-bold mb-1">主线：日主与月令</p>
-                             <p className="text-[10px] text-ink-black/40 leading-relaxed font-serif-sc">
+                             <p className="text-xs text-ink-black/70 leading-relaxed font-serif-sc">
                                 月令为一命之主宰。格局的确定首先观察日主五行（主方）与月令司令五行（客方）之间的生克关系。
                              </p>
                           </div>
@@ -553,7 +537,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                           </div>
                           <div>
                              <p className="text-[10px] text-ink-black/60 font-bold mb-1">格局偏离与修正因素：</p>
-                             <ul className="text-[9px] text-ink-black/40 list-disc list-inside space-y-1 font-serif-sc">
+                             <ul className="text-xs text-ink-black/65 list-disc list-inside space-y-1 font-serif-sc">
                                <li><strong>透出原则：</strong> 若月令中所藏之干透出于天干，则格局更显，优先取格。</li>
                                <li><strong>合化局观：</strong> 地支三合（如申子辰）能改变单一支属性，导致格局转向。</li>
                                <li><strong>从众倾向：</strong> 四柱势众者为大，若某五行极盛，可能脱离常法进入奇格。</li>
@@ -572,10 +556,10 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
 
                 {/* 大运流年 */}
                 {result.yun && (
-                  <div className="pt-12 border-t border-ink-black/10">
+                  <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">大运流年 (Fortune Cycles)</span>
+                      <span className="text-xs tracking-wider font-bold text-ink-black/75">大运流年 (Fortune Cycles)</span>
                     </div>
                     <div className="space-y-6">
                       <div className="p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm text-[10px] leading-relaxed text-ink-black/60 font-serif-sc">
@@ -589,8 +573,8 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                             <div key={i} className={`w-24 shrink-0 p-3 border rounded-sm text-center transition-all ${p.isCurrent ? 'bg-imperial-red text-white border-imperial-red shadow-lg scale-[1.04]' : 'bg-white/70 border-ink-black/10 hover:border-ink-black/30'}`}>
                               <div className={`font-brush text-xl ${p.isCurrent ? '' : 'text-ink-black'}`}>{p.ganZhi}</div>
                               <div className={`text-[9px] mt-1 font-bold ${p.isCurrent ? 'text-white/85' : 'text-ink-black/45'}`}>{p.startAge}-{p.endAge} 岁</div>
-                              <div className={`text-[8px] mt-0.5 ${p.isCurrent ? 'text-white/60' : 'text-ink-black/30'}`}>{p.startYear}-{p.endYear}</div>
-                              {p.isCurrent && <div className="text-[8px] mt-1 tracking-[0.3em] font-bold">今运</div>}
+                              <div className={`text-[11px] mt-0.5 ${p.isCurrent ? 'text-white/90' : 'text-ink-black/70'}`}>{p.startYear}-{p.endYear}</div>
+                              {p.isCurrent && <div className="text-[11px] mt-1 tracking-[0.3em] font-bold">今运</div>}
                             </div>
                           ))}
                         </div>
@@ -598,15 +582,15 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
 
                       {result.yun.liuNian.length > 0 && (
                         <div>
-                          <span className="text-[9px] uppercase tracking-widest font-bold opacity-30 block mb-2">当前大运 · 流年十载</span>
+                          <span className="text-xs tracking-wider font-bold text-ink-black/75 block mb-2">当前大运 · 流年十载</span>
                           <div className="overflow-x-auto custom-scrollbar pb-2">
                             <div className="flex gap-2 min-w-max">
                               {result.yun.liuNian.map(l => {
                                 const isThisYear = l.year === new Date().getFullYear();
                                 return (
-                                  <div key={l.year} className={`w-16 shrink-0 p-2 border rounded-sm text-center ${isThisYear ? 'bg-ink-black text-white border-ink-black shadow-md' : 'bg-white/60 border-ink-black/5'}`}>
+                                  <div key={l.year} className={`w-24 shrink-0 p-2 border rounded-sm text-center ${isThisYear ? 'bg-ink-black text-white border-ink-black shadow-md' : 'bg-white/60 border-ink-black/5'}`}>
                                     <div className="text-xs font-bold">{l.ganZhi}</div>
-                                    <div className={`text-[8px] mt-0.5 ${isThisYear ? 'text-white/75' : 'text-ink-black/35'}`}>{l.year} · {l.age}岁{isThisYear ? ' · 今' : ''}</div>
+                                    <div className={`text-[11px] mt-0.5 ${isThisYear ? 'text-white/90' : 'text-ink-black/70'}`}>{l.year} · {l.age}岁{isThisYear ? ' · 今' : ''}</div>
                                   </div>
                                 );
                               })}
@@ -638,10 +622,10 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                 )}
 
                 {/* 辅星三垣：胎元 / 命宫 / 身宫 / 胎息 */}
-                <div className="pt-12 border-t border-ink-black/10">
+                <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                    <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">辅星三垣 (Auxiliary Stars)</span>
+                    <span className="text-xs tracking-wider font-bold text-ink-black/75">辅星三垣 (Auxiliary Stars)</span>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
@@ -655,10 +639,10 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                         <div key={s.key} className="p-4 bg-white/70 border border-ink-black/5 rounded-sm hover:border-imperial-red/30 transition-all group">
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-[9px] uppercase tracking-widest font-bold opacity-40 group-hover:opacity-70 transition-opacity">{s.label}</span>
-                            <span className="text-[8px] opacity-30 font-serif-sc">{s.desc}</span>
+                            <span className="text-[11px] text-ink-black/65 font-serif-sc">{s.desc}</span>
                           </div>
                           <div className="font-brush text-2xl text-imperial-red">{star.ganZhi}</div>
-                          <div className="text-[9px] text-ink-black/40 mt-1 font-serif-sc">{star.naYin}</div>
+                          <div className="text-xs text-ink-black/65 mt-1 font-serif-sc">{star.naYin}</div>
                         </div>
                       );
                     })}
@@ -666,21 +650,21 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                 </div>
 
                 {/* 神煞星曜 */}
-                <div className="pt-12 border-t border-ink-black/10">
+                <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                    <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">神煞星曜 (Shen Sha)</span>
+                    <span className="text-xs tracking-wider font-bold text-ink-black/75">神煞星曜 (Shen Sha)</span>
                   </div>
                   {shensha.length > 0 ? (
-                    <div className="flex flex-wrap gap-2.5">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-2.5 items-start">
                       {shensha.map((s, i) => (
-                        <div key={i} className="group relative px-3 py-2 bg-white/70 border border-ink-black/10 rounded-sm hover:border-imperial-red/40 transition-all cursor-help">
-                          <span className="text-[11px] font-bold text-ink-black/80">{s.name}</span>
-                          <span className="ml-1.5 text-[9px] text-imperial-red font-bold">{s.pillar}柱</span>
-                          <div className="absolute left-0 top-full mt-1.5 z-20 w-56 p-3 bg-white border border-imperial-red/20 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                            <p className="text-[9px] text-ink-black/65 leading-relaxed font-serif-sc">{s.desc}</p>
-                          </div>
-                        </div>
+                        <details key={i} className="bg-white/70 border border-ink-black/10 rounded-sm open:border-imperial-red/40">
+                          <summary className="cursor-pointer px-3 py-3 text-sm font-bold text-ink-black/80">
+                            {s.name}
+                            <span className="ml-2 text-xs text-imperial-red">{s.pillar}柱</span>
+                          </summary>
+                          <p className="px-3 pb-3 text-xs text-ink-black/75 leading-relaxed">{s.desc}</p>
+                        </details>
                       ))}
                     </div>
                   ) : (
@@ -690,17 +674,17 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
 
                 {/* 喜用神与幸运元素 */}
                 {xiYong && (
-                  <div className="pt-12 border-t border-ink-black/10">
+                  <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">喜用神与幸运元素 (Xi Yong)</span>
+                      <span className="text-xs tracking-wider font-bold text-ink-black/75">喜用神与幸运元素 (Xi Yong)</span>
                     </div>
                     <div className="space-y-5">
                       <div className="flex flex-wrap items-center gap-3 p-4 md:p-5 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
                         <span className={`px-3 py-1.5 text-[12px] font-bold tracking-widest text-white ${xiYong.strength === '身强' ? 'bg-[#a81f1f]' : xiYong.strength === '身弱' ? 'bg-[#1e3a8a]' : 'bg-[#7c512d]'}`}>
                           {xiYong.strength}
                         </span>
-                        <span className="text-[10px] text-ink-black/60 font-serif-sc leading-relaxed">{xiYong.strengthDesc}</span>
+                        <span className="text-xs text-ink-black/70 font-serif-sc leading-relaxed">{xiYong.strengthDesc}</span>
                         <span className="ml-auto text-[11px] font-serif-sc">
                           <span className="text-imperial-red font-bold">喜用 {xiYong.xiYong.join('、')}</span>
                           {xiYong.jiShen.length > 0 && <span className="text-ink-black/40"> · 忌 {xiYong.jiShen.join('、')}</span>}
@@ -715,7 +699,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                           { label: '宜佩戴', value: xiYong.luckyGems.join('、') },
                         ].map(l => (
                           <div key={l.label} className="p-4 bg-white/70 border border-ink-black/5 rounded-sm">
-                            <div className="text-[9px] uppercase tracking-widest opacity-40 font-bold mb-2">{l.label}</div>
+                            <div className="text-xs tracking-wider text-ink-black/70 font-bold mb-2">{l.label}</div>
                             <div className="text-[12px] font-bold text-ink-black/80 font-serif-sc leading-relaxed">{l.value || '—'}</div>
                           </div>
                         ))}
@@ -728,18 +712,18 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                 )}
 
                 {/* 流月流日 */}
-                <div className="pt-12 border-t border-ink-black/10">
+                <div className="pt-6 sm:pt-8 border-t border-ink-black/10">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
-                    <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">流月流日 (Current Trends)</span>
+                    <span className="text-xs tracking-wider font-bold text-ink-black/75">流月流日 (Current Trends)</span>
                   </div>
                   <div className="space-y-6">
                     <div className="flex flex-wrap gap-4">
                       {(() => {
                         const cur = getCurrentLiuYue(new Date(), result.dayMaster);
                         return (
-                          <div className="flex-1 min-w-0 sm:min-w-[220px] p-4 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
-                            <div className="text-[9px] uppercase tracking-widest opacity-40 font-bold mb-2">当前流月（{cur.jieName}起）</div>
+                          <div className="flex-1 basis-56 min-w-0 p-4 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm">
+                            <div className="text-xs tracking-wider text-ink-black/70 font-bold mb-2">当前流月（{cur.jieName}起）</div>
                             <div className="flex items-baseline gap-3">
                               <span className="font-brush text-3xl text-imperial-red">{cur.ganZhi}</span>
                               <span className="text-[10px] font-bold text-ink-black/60">月干十神 · {cur.shiShen}</span>
@@ -748,9 +732,9 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                         );
                       })()}
                       {liuRi && (
-                        <div className="flex-1 min-w-0 sm:min-w-[220px] p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm">
-                          <div className="text-[9px] uppercase tracking-widest opacity-40 font-bold mb-2">今日流日（{liuRi.ganZhi}）</div>
-                          <p className="text-[10px] leading-relaxed text-ink-black/65 font-serif-sc">{liuRi.desc}</p>
+                        <div className="flex-1 basis-56 min-w-0 p-4 bg-ink-black/[0.02] border border-ink-black/5 rounded-sm">
+                          <div className="text-xs tracking-wider text-ink-black/70 font-bold mb-2">今日流日（{liuRi.ganZhi}）</div>
+                          <p className="text-xs leading-relaxed text-ink-black/70 font-serif-sc">{liuRi.desc}</p>
                           <span className="text-[9px] text-imperial-red font-bold mt-1 inline-block">日干十神 · {liuRi.shiShen}</span>
                         </div>
                       )}
@@ -758,14 +742,14 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
 
                     {liuYue12.length > 0 && (
                       <div>
-                        <span className="text-[9px] uppercase tracking-widest font-bold opacity-30 block mb-2">十二流月（自立春起）</span>
+                        <span className="text-xs tracking-wider font-bold text-ink-black/75 block mb-2">十二流月（自立春起）</span>
                         <div className="overflow-x-auto custom-scrollbar pb-2">
                           <div className="flex gap-2 min-w-max">
                             {liuYue12.map((m, i) => (
                               <div key={i} className="w-20 shrink-0 p-2.5 border rounded-sm text-center bg-white/60 border-ink-black/5">
                                 <div className="text-sm font-bold text-ink-black">{m.ganZhi}</div>
-                                <div className="text-[8px] text-ink-black/40 mt-0.5">{m.jieName}起</div>
-                                <div className="text-[8px] text-imperial-red font-bold mt-0.5">{m.shiShen}</div>
+                                <div className="text-[11px] text-ink-black/40 mt-0.5">{m.jieName}起</div>
+                                <div className="text-[11px] text-imperial-red font-bold mt-0.5">{m.shiShen}</div>
                               </div>
                             ))}
                           </div>
@@ -775,7 +759,7 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                   </div>
                 </div>
 
-                <div className="space-y-6 pt-12 border-t border-ink-black/10">
+                <div className="space-y-6 pt-6 sm:pt-8 border-t border-ink-black/10">
                   <div className="bg-imperial-red/[0.03] p-6 text-sm leading-loose text-ink-black/80 border-l-4 border-imperial-red relative italic font-serif-sc">
                      <p className="opacity-40 uppercase tracking-widest text-[10px] mb-2 font-bold text-imperial-red">伏羲基础卦解</p>
                      {baseAnalysis}
@@ -793,7 +777,8 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                       </button>
                       <button 
                         onClick={() => { setResult(null); setChatHistory([]); }}
-                        className="px-6 border border-ink-black/20 hover:border-imperial-red hover:text-imperial-red transition-all"
+                        aria-label="重置排盘"
+                        className="min-w-12 grid place-items-center border border-ink-black/20 hover:border-imperial-red hover:text-imperial-red transition-all"
                       >
                         <RefreshCw className="w-4 h-4 opacity-40" />
                       </button>
@@ -861,7 +846,8 @@ ${result.yun.periods.map((p, i) => `${i + 1}. ${p.ganZhi}运：${p.startAge}-${p
                 <button
                   onClick={handleFollowUp}
                   disabled={aiLoading || !followUp.trim()}
-                  className="p-4 bg-ink-black text-white hover:bg-imperial-red transition-all disabled:opacity-20 shadow-xl"
+                  aria-label="发送追问"
+                  className="p-4 grid place-items-center bg-ink-black text-white hover:bg-imperial-red transition-all disabled:opacity-20 shadow-xl"
                 >
                   <Send className="w-5 h-5" />
                 </button>
@@ -931,68 +917,52 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
   const bInfo = BRANCH_INFO[branch];
 
   return (
-    <div className={`flex flex-col items-center justify-center bg-white/40 border transition-all ${isMaster ? 'border-imperial-red shadow-2xl z-10 ring-1 ring-imperial-red/20' : 'border-ink-black/10'} p-2 sm:p-4 md:p-6 relative h-full min-w-0 group rounded-sm`}>
-      {isMaster && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-imperial-red text-white text-[8px] sm:text-[10px] px-1.5 sm:px-4 py-1 font-bold whitespace-nowrap tracking-normal sm:tracking-widest shadow-lg rounded-sm">
-          日主 MASTER
-        </div>
-      )}
-      
-      <div className="flex items-center gap-1 sm:gap-2 mb-5 sm:mb-8 md:mb-10">
-        <span className="text-[10px] opacity-50 uppercase tracking-[0.4em] group-hover:opacity-100 transition-opacity font-bold">{label}</span>
-        <button 
-          onClick={() => setShowInfo(!showInfo)}
-          className={`p-1 rounded-full hover:bg-ink-black/5 transition-all ${showInfo ? 'text-imperial-red' : 'opacity-20 hover:opacity-100'}`}
-        >
-          <Info className="w-3 h-3" />
-        </button>
-      </div>
-
-      <div className="flex flex-col items-center gap-3 sm:gap-5 md:gap-6">
-        <span className={`text-5xl sm:text-6xl md:text-8xl font-brush ${elementColor} leading-none ink-glow select-none`}>{stem}</span>
-        <div className="relative group/branch">
-          <span className={`text-5xl sm:text-6xl md:text-8xl font-brush ${elementColor} leading-none ink-glow select-none`}>{branch}</span>
-          <button 
-            onClick={() => setShowInfo(true)}
-            className="absolute -right-1 top-1/2 -translate-y-1/2 opacity-20 hover:opacity-100 p-2 hover:text-imperial-red transition-all flex flex-col items-center gap-1 group/qibtn"
-            title={`${branch} 藏干与地支详情`}
-          >
-            <div className="text-[8px] font-bold vertical-text opacity-40 group-hover/qibtn:opacity-100 transition-opacity">藏干详情</div>
-            <Info className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-      
-      <div className={`mt-6 sm:mt-9 md:mt-12 h-[2px] w-8 sm:w-10 md:w-12 ${isMaster ? 'bg-imperial-red/40' : 'bg-ink-black/20'}`} />
-
-      <div className="mt-4 text-center space-y-1.5">
-        <div className={`text-[10px] font-bold tracking-[0.3em] ${isMaster ? 'text-imperial-red' : 'text-ink-black/60'}`}>{shiShen || '—'}</div>
-        <div className="text-[9px] text-ink-black/40 font-serif-sc tracking-wider">{naYin || ''}</div>
-        {branchShiShen && (
-          <div className="text-[8px] text-ink-black/35 tracking-wider">
-            藏{stem} · {branchShiShen}
-          </div>
+    <div className="relative min-w-0">
+      <button
+        className={`w-full h-full flex flex-col items-center gap-2 @sm:gap-4 py-3 @sm:py-5 px-0.5 border hover:border-imperial-red transition-colors rounded-sm ${isMaster ? 'border-imperial-red bg-imperial-red/[0.03] shadow-md' : 'border-ink-black/15 bg-white/50'}`}
+        onClick={() => setShowInfo(true)}
+        aria-label={`查看${label}${stem}${branch}藏干与地支详情`}
+        title={`${branch} 藏干与地支详情`}
+      >
+        {isMaster && (
+          <span className="absolute top-0 -translate-y-1/2 bg-imperial-red text-white text-[10px] px-2 py-0.5 font-bold tracking-widest rounded-sm">
+            日主
+          </span>
         )}
-      </div>
+        <span className="flex items-center gap-1 text-xs font-bold text-ink-black/75">
+          {label}<Info className="size-3 opacity-70" />
+        </span>
+        <span className={`flex flex-col gap-1 @sm:gap-2 text-[clamp(2rem,11cqi,4.75rem)] font-brush ${elementColor} leading-tight`}>
+          <span>{stem}</span>
+          <span>{branch}</span>
+        </span>
+        <span className={`w-7 h-px ${isMaster ? 'bg-imperial-red/40' : 'bg-ink-black/20'}`} />
+        <span className="space-y-1 text-[11px] @sm:text-xs text-ink-black/70">
+          <span className={`block font-bold tracking-widest ${isMaster ? 'text-imperial-red' : ''}`}>{shiShen || '—'}</span>
+          <span className="block">{naYin}</span>
+          {branchShiShen && <span className="block">藏{stem}·{branchShiShen}</span>}
+        </span>
+      </button>
 
       {showInfo && createPortal(
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[130] flex items-center justify-center bg-ink-black/45 p-3 sm:p-6 backdrop-blur-sm"
+            className="modal-overlay z-[130] bg-ink-black/45"
             onClick={() => setShowInfo(false)}
           >
             <motion.div
               initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              className="relative w-full max-w-lg max-h-[85vh] bg-white/95 backdrop-blur-md p-5 sm:p-6 md:p-8 flex flex-col justify-start overflow-y-auto rounded-sm border border-imperial-red/20 shadow-2xl break-words"
+              role="dialog" aria-modal="true" aria-label={`${label}详情`}
+              className="relative w-full max-w-lg bg-white/95 backdrop-blur-md p-5 sm:p-6 md:p-8 flex flex-col justify-start overflow-y-auto rounded-sm border border-imperial-red/20 shadow-2xl break-words"
               onClick={(e) => e.stopPropagation()}
             >
               <button 
                 onClick={() => setShowInfo(false)}
-                className="absolute top-3 right-3 min-h-10 px-3 text-[10px] uppercase tracking-widest font-bold opacity-50 hover:opacity-100 hover:text-imperial-red"
+                className="absolute top-1 right-2 min-h-11 px-3 text-xs tracking-widest font-bold opacity-75 hover:opacity-100 hover:text-imperial-red"
                 aria-label="关闭柱详情"
               >
                 关闭 ×
@@ -1001,10 +971,10 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
               <div className="border-b border-ink-black/5 pb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl font-brush text-imperial-red">{stem}</span>
-                  <span className="text-[10px] uppercase tracking-widest opacity-40 font-bold">天干 ({sInfo?.nature})</span>
+                  <span className="text-xs tracking-wider text-ink-black/75 font-bold">天干 ({sInfo?.nature})</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-ink-black/70 italic font-serif-sc mb-2">{sInfo?.desc}</p>
-                <div className="bg-ink-black/[0.02] p-2 rounded text-[9px] text-ink-black/40 font-serif-sc border-l border-ink-black/10">
+                <p className="text-sm leading-relaxed text-ink-black/80 font-serif-sc mb-2">{sInfo?.desc}</p>
+                <div className="bg-ink-black/[0.02] p-2 rounded text-xs text-ink-black/65 font-serif-sc border-l border-ink-black/10">
                   {sInfo?.reference}
                 </div>
               </div>
@@ -1012,34 +982,34 @@ function BaziColumn({ label, stem, branch, elementColor, isMaster, naYin, shiShe
               <div className="border-b border-ink-black/5 pb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl font-brush text-imperial-red">{branch}</span>
-                  <span className="text-[10px] uppercase tracking-widest opacity-40 font-bold">地支 (属{bInfo?.zodiac} · {bInfo?.nature})</span>
+                  <span className="text-xs tracking-wider text-ink-black/75 font-bold">地支 (属{bInfo?.zodiac} · {bInfo?.nature})</span>
                 </div>
                 
                 <div className="space-y-2 mb-4">
-                  <span className="text-[9px] uppercase tracking-widest font-bold opacity-30 block">藏干分布 (Hidden Stems)</span>
+                  <span className="text-xs tracking-wider font-bold text-ink-black/75 block">藏干分布 (Hidden Stems)</span>
                   <div className="grid grid-cols-1 gap-1">
                     {bInfo?.hiddenStems.map((hs, idx) => (
                       <div key={idx} className="flex items-center justify-between bg-ink-black/[0.03] p-2 rounded-sm border-l-2 border-imperial-red/20">
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-brush text-imperial-red">{hs.stem}</span>
-                          <span className="text-[9px] opacity-40">({hs.element})</span>
-                          <span className="text-[9px] bg-imperial-red/10 text-imperial-red px-1 rounded-sm font-bold">{hs.type}</span>
+                          <span className="text-xs text-ink-black/70">({hs.element})</span>
+                          <span className="text-[11px] bg-imperial-red/10 text-imperial-red px-1 rounded-sm font-bold">{hs.type}</span>
                         </div>
-                        <span className="text-[9px] font-mono font-bold opacity-40">{hs.strength}</span>
+                        <span className="text-xs font-mono font-bold text-ink-black/70">{hs.strength}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-ink-black/70 italic font-serif-sc mb-2">{bInfo?.desc}</p>
-                <div className="bg-ink-black/[0.02] p-2 rounded text-[9px] text-ink-black/40 font-serif-sc border-l border-ink-black/10">
+                <p className="text-sm leading-relaxed text-ink-black/80 font-serif-sc mb-2">{bInfo?.desc}</p>
+                <div className="bg-ink-black/[0.02] p-2 rounded text-xs text-ink-black/65 font-serif-sc border-l border-ink-black/10">
                   {bInfo?.reference}
                 </div>
               </div>
 
               <div className="pt-2">
-                <span className="text-[9px] uppercase tracking-[0.2em] font-bold opacity-30 block mb-2">五行关系分析</span>
-                <div className="p-3 bg-imperial-red/[0.03] border border-imperial-red/10 rounded-sm italic text-[10px] leading-relaxed text-ink-black/60">
+                <span className="text-xs tracking-wider font-bold text-ink-black/70 block mb-2">五行关系分析</span>
+                <div className="p-3 bg-imperial-red/[0.03] border border-imperial-red/10 rounded-sm italic text-xs leading-relaxed text-ink-black/75">
                   {sInfo?.element === bInfo?.element 
                     ? `干支同气（${sInfo?.element}），能量纯粹集中。`
                     : `干支异性（${stem}${sInfo?.element}、${branch}${bInfo?.element}），阴阳流转均衡。`

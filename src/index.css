@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif-sc: "Noto Serif SC", serif;
-  --font-calligraphy: "Ma Shan Zheng", cursive;
-  --font-brush: "Zhi Mang Xing", cursive;
+  --font-serif-sc: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --font-calligraphy: "Ma Shan Zheng", "Kaiti SC", KaiTi, serif;
+  --font-brush: "Zhi Mang Xing", "Kaiti SC", KaiTi, serif;
 
   --color-amber-gold: #b08d57;
   --color-dark-gold: #6b5634;
@@ -15,14 +15,12 @@
 
 @layer base {
   html {
-    min-width: 320px;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
 
   body {
     @apply font-serif-sc overflow-x-hidden;
-    min-width: 320px;
     min-height: 100vh;
     margin: 0;
     background-color: var(--color-paper);
@@ -50,6 +48,11 @@
 
   button {
     touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   button:focus-visible,
@@ -62,32 +65,61 @@
   }
 }
 
-/* 页面级安全区：兼顾手机刘海、Home 指示条与桌面端留白 */
+/* 横屏时让内容避开刘海，窄屏仅保留一层页边距。 */
 .app-shell {
-  padding-top: max(1rem, env(safe-area-inset-top));
-  padding-right: max(1rem, env(safe-area-inset-right));
-  padding-bottom: max(6rem, env(safe-area-inset-bottom));
-  padding-left: max(1rem, env(safe-area-inset-left));
+  --gutter: clamp(0.75rem, 4vw, 2.5rem);
+  padding: max(var(--gutter), env(safe-area-inset-top))
+    max(var(--gutter), env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-left));
+  overflow-wrap: anywhere;
 }
 
-@media (min-width: 640px) {
-  .app-shell {
-    padding-top: max(1.5rem, env(safe-area-inset-top));
-    padding-right: max(1.5rem, env(safe-area-inset-right));
-    padding-left: max(1.5rem, env(safe-area-inset-left));
+@layer components {
+  .tool-layout {
+    @apply grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(19rem,1fr)_minmax(0,2fr)];
+  }
+
+  .panel-title {
+    @apply flex items-center gap-3 mb-3 sm:mb-4 text-sm font-bold tracking-[0.18em];
+  }
+
+  .panel-title::before,
+  .panel-title::after {
+    content: "";
+  }
+
+  .panel-title::before {
+    @apply size-2 rotate-45 bg-imperial-red;
+  }
+
+  .panel-title::after {
+    @apply h-px flex-1 bg-linear-to-r from-dark-gold/30 to-transparent;
+  }
+
+  .field-label {
+    @apply block mb-2 text-xs tracking-widest font-bold text-ink-black/75;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 flex items-center justify-center backdrop-blur-sm;
+    padding: max(0.75rem, env(safe-area-inset-top))
+      max(0.75rem, env(safe-area-inset-right))
+      max(0.75rem, env(safe-area-inset-bottom))
+      max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .modal-overlay > div {
+    @apply min-w-0 max-h-full overflow-y-auto overscroll-contain;
   }
 }
 
-@media (min-width: 768px) {
-  .app-shell {
-    padding-top: max(2rem, env(safe-area-inset-top));
-    padding-right: max(2rem, env(safe-area-inset-right));
-    padding-left: max(2rem, env(safe-area-inset-left));
-  }
+body:has(.modal-overlay) {
+  overflow: hidden;
 }
 
-/* iOS 输入框字号小于 16px 会自动放大页面，移动端统一防止缩放 */
-@media (max-width: 639px) {
+/* iOS 在小字号表单上会自动缩放，横屏和触屏平板同样需要保护。 */
+@media (max-width: 639px), (pointer: coarse) {
   input,
   textarea,
   select {

@@ -9,7 +9,7 @@ function scoreStyle(item: ZeriItem): { bg: string; text: string; border: string 
   if (item.isTop) return { bg: 'bg-imperial-red', text: 'text-white', border: 'border-imperial-red' };
   if (item.score >= 60 && item.suitable) return { bg: 'bg-[#2d5a27]/10', text: 'text-[#2d5a27]', border: 'border-[#2d5a27]/30' };
   if (item.score >= 40) return { bg: 'bg-amber-gold/10', text: 'text-[#7c512d]', border: 'border-amber-gold/25' };
-  return { bg: 'bg-ink-black/[0.02]', text: 'text-ink-black/30', border: 'border-ink-black/5' };
+  return { bg: 'bg-ink-black/[0.02]', text: 'text-ink-black/65', border: 'border-ink-black/5' };
 }
 
 export default function ZeririSection() {
@@ -31,24 +31,17 @@ export default function ZeririSection() {
   };
 
   return (
-    <div className="space-y-10">
-      {/* 头部 */}
-      <div className="flex flex-col items-center gap-6 text-center">
-        <div className="w-14 h-14 rounded-full bg-imperial-red/5 border border-imperial-red/20 flex items-center justify-center">
-          <CalendarCheck className="w-6 h-6 text-imperial-red" />
-        </div>
-        <div>
-          <h2 className="font-brush text-4xl text-ink-black tracking-[0.2em]">择吉日</h2>
-          <p className="text-[11px] opacity-40 tracking-[0.3em] font-bold uppercase mt-2">AUSPICIOUS DAYS · 趋吉避凶</p>
-        </div>
-
-        {/* 事项选择 */}
-        <div className="flex flex-wrap justify-center gap-2 max-w-3xl">
+    <div className="space-y-5 sm:space-y-7">
+      <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
+        <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-brush tracking-widest">
+          <CalendarCheck className="size-5 text-imperial-red" />择吉日
+        </h2>
+        <div className="grid grid-cols-3 sm:grid-cols-9 gap-2 lg:flex-1 lg:max-w-3xl">
           {Object.keys(MATTERS).map(m => (
             <button
               key={m}
               onClick={() => { setMatter(m); setSelected(null); }}
-              className={`px-4 py-2 text-[11px] tracking-widest border transition-all ${matter === m ? 'bg-imperial-red text-white border-imperial-red shadow-md' : 'bg-white/80 border-ink-black/30 text-ink-black/75 hover:border-imperial-red/50'}`}
+              className={`min-h-11 text-sm tracking-widest border transition-all ${matter === m ? 'bg-imperial-red text-white border-imperial-red shadow-md' : 'bg-white/80 border-ink-black/30 text-ink-black/75 hover:border-imperial-red/50'}`}
             >
               {m}
             </button>
@@ -57,24 +50,24 @@ export default function ZeririSection() {
       </div>
 
       {/* 月份导航 */}
-      <div className="flex items-center justify-center gap-6">
-        <button onClick={() => shiftMonth(-1)} className="p-2 border border-ink-black/25 hover:border-ink-black/60 transition-all">
+      <div className="flex items-center justify-center gap-3 sm:gap-6">
+        <button aria-label="上个月" onClick={() => shiftMonth(-1)} className="size-11 grid place-items-center border border-ink-black/25 hover:border-ink-black/60 transition-all">
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <div className="text-2xl font-brush tracking-widest text-ink-black">{year} 年 {month} 月</div>
-        <button onClick={() => shiftMonth(1)} className="p-2 border border-ink-black/25 hover:border-ink-black/60 transition-all">
+        <div className="text-xl sm:text-2xl font-brush tracking-wide text-ink-black">{year} 年 {month} 月</div>
+        <button aria-label="下个月" onClick={() => shiftMonth(1)} className="size-11 grid place-items-center border border-ink-black/25 hover:border-ink-black/60 transition-all">
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
       {/* 吉日榜 */}
       {topList.length > 0 && (
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="grid sm:grid-cols-3 gap-2 sm:gap-3">
           {topList.map((t, i) => (
-            <div key={t.dateText} className={`px-4 py-2 rounded-sm border flex items-center gap-3 ${i === 0 ? 'bg-imperial-red/[0.06] border-imperial-red/30' : 'bg-white/70 border-ink-black/10'}`}>
+            <div key={t.dateText} className={`px-2 sm:px-3 py-2 rounded-sm border flex items-center sm:flex-wrap justify-center gap-x-2 gap-y-1 ${i === 0 ? 'bg-imperial-red/[0.06] border-imperial-red/30' : 'bg-white/70 border-ink-black/10'}`}>
               <span className={`text-[10px] font-bold ${i === 0 ? 'text-imperial-red' : 'text-ink-black/50'}`}>{['上吉', '次吉', '三吉'][i]}</span>
-              <span className="text-sm font-bold text-ink-black">{t.dateText.replace(/-/g, '.')}</span>
-              <span className="text-[10px] text-ink-black/45 font-serif-sc">{t.lunarText}</span>
+              <span className="text-xs lg:text-sm font-bold text-ink-black">{t.dateText.replace(/-/g, '.')}</span>
+              <span className="text-[11px] text-ink-black/70 sm:order-last sm:w-full sm:text-center xl:w-auto">{t.lunarText}</span>
               <span className="text-[10px] font-bold text-imperial-red">{t.score}分</span>
             </div>
           ))}
@@ -82,32 +75,34 @@ export default function ZeririSection() {
       )}
 
       {/* 日历 */}
-      <div className="scroll-surface p-3 sm:p-6 md:p-8 relative overflow-hidden">
+      <div className="scroll-surface p-1.5 min-[375px]:p-2 sm:p-5 lg:p-7 relative overflow-hidden">
         <div className="lattice-corner lattice-tl opacity-10" />
         <div className="lattice-corner lattice-br opacity-10" />
-        <div className="grid grid-cols-7 gap-1 sm:gap-1.5 mb-2">
+        <div className="grid grid-cols-7 gap-0.5 min-[375px]:gap-1 sm:gap-1.5 mb-2">
           {WEEK_HEAD.map(w => (
-            <div key={w} className="text-center text-[9px] sm:text-[10px] tracking-widest font-bold opacity-40 py-1">周{w}</div>
+            <div key={w} className="text-center text-[11px] sm:text-sm font-bold text-ink-black/75 py-1">周{w}</div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+        <div className="grid grid-cols-7 gap-0.5 min-[375px]:gap-1 sm:gap-1.5">
           {Array.from({ length: weekStart }).map((_, i) => <div key={`e${i}`} />)}
           {items.map(item => {
             const s = scoreStyle(item);
             return (
               <button
                 key={item.dateText}
+                aria-pressed={selected?.dateText === item.dateText}
+                aria-label={`${item.dateText} ${item.lunarDay} ${item.ganZhi} ${item.score}分`}
                 onClick={() => setSelected(item)}
-                className={`p-1 sm:p-2 border rounded-sm text-left transition-all hover:scale-[1.04] hover:shadow-md min-h-[52px] sm:min-h-0 ${s.bg} ${s.border} ${selected?.dateText === item.dateText ? 'ring-2 ring-imperial-red/40' : ''}`}
+                className={`min-w-0 px-0 py-1.5 sm:p-2 lg:p-3 border rounded-sm text-center sm:text-left transition-shadow hover:shadow-md ${s.bg} ${s.border} ${selected?.dateText === item.dateText ? 'ring-2 ring-ink-black/70' : ''}`}
               >
-                <div className="flex items-center justify-between">
-                  <span className={`text-xs sm:text-sm font-bold ${s.text}`}>{item.dateText.split('-')[2]}</span>
-                  {item.isTop && <Sparkles className="w-3 h-3 text-imperial-red hidden sm:block" />}
+                <div className="flex items-center justify-center sm:justify-between">
+                  <span className={`text-sm sm:text-base font-bold ${s.text}`}>{item.dateText.split('-')[2]}</span>
+                  {item.isTop && <Sparkles className="size-4 text-white hidden sm:block" />}
                 </div>
-                <div className={`text-[9px] mt-0.5 ${s.text} opacity-70 font-serif-sc hidden sm:block`}>{item.lunarDay}</div>
-                <div className={`text-[8px] ${s.text} opacity-50 font-mono truncate`}>{item.ganZhi}</div>
-                <div className={`mt-1 text-[9px] font-bold ${item.suitable ? (item.isTop ? 'text-white' : 'text-[#2d5a27]') : 'text-ink-black/30'}`}>
-                  {item.score}分
+                <div className={`text-xs mt-0.5 ${s.text} font-serif-sc hidden sm:block`}>{item.lunarDay}</div>
+                <div className={`text-[11px] sm:text-xs ${s.text}`}>{item.ganZhi}</div>
+                <div className={`mt-1 text-[11px] sm:text-xs font-bold whitespace-nowrap ${s.text}`}>
+                  {item.score}<span className="hidden min-[375px]:inline">分</span>
                 </div>
               </button>
             );
@@ -115,7 +110,7 @@ export default function ZeririSection() {
         </div>
 
         {/* 图例 */}
-        <div className="flex flex-wrap gap-4 mt-5 pt-4 border-t border-ink-black/5 text-[9px] opacity-60">
+        <div className="flex flex-wrap gap-3 sm:gap-5 mt-4 px-1 pt-3 border-t border-ink-black/10 text-[11px] sm:text-xs text-ink-black/75">
           <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-imperial-red rounded-sm" /> 上吉（本月最佳）</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-[#2d5a27]/15 border border-[#2d5a27]/40 rounded-sm" /> 适宜</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-amber-gold/15 border border-amber-gold/30 rounded-sm" /> 平</span>

@@ -87,13 +87,13 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
     return (
       <div
         key={slot.zhi}
-        className={`p-2.5 border rounded-sm text-[9px] transition-all ${isNow ? 'bg-imperial-red/[0.06] border-imperial-red/30 shadow-sm' : 'bg-white/60 border-ink-black/5'}`}
+        className={`p-2.5 border rounded-sm text-xs transition-all ${isNow ? 'bg-imperial-red/[0.06] border-imperial-red/30 shadow-sm' : 'bg-white/60 border-ink-black/5'}`}
       >
         <div className="flex items-center justify-between mb-1">
           <span className={`font-bold tracking-widest ${isNow ? 'text-imperial-red' : 'text-ink-black/70'}`}>{slot.zhi}时</span>
           {isNow && <span className="text-[8px] text-imperial-red font-bold">今</span>}
         </div>
-        <div className="text-[8px] text-ink-black/35 font-mono mb-1.5">{slot.range}</div>
+        <div className="text-[11px] text-ink-black/65 font-mono mb-1.5">{slot.range}</div>
         {slot.yi.length > 0 && (
           <div className="leading-relaxed text-[#2d5a27]">
             <span className="font-bold">宜</span> {slot.yi.join(' ')}
@@ -104,7 +104,7 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
             <span className="font-bold">忌</span> {slot.ji.join(' ')}
           </div>
         )}
-        <div className="text-[8px] text-ink-black/30 mt-1">
+        <div className="text-[11px] text-ink-black/70 mt-1">
           {slot.tianShen} · {slot.tianShenType}
         </div>
       </div>
@@ -112,26 +112,21 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
   };
 
   return (
-    <section className="scroll-surface w-full max-w-7xl px-4 sm:px-6 md:px-12 py-6 sm:py-10 md:py-12 relative overflow-hidden z-10">
+    <section className="scroll-surface w-full max-w-[76rem] p-4 sm:p-6 lg:p-8 relative overflow-hidden z-10">
       <div className="lattice-corner lattice-tl opacity-10" />
       <div className="lattice-corner lattice-tr opacity-10" />
       <div className="lattice-corner lattice-bl opacity-10" />
       <div className="lattice-corner lattice-br opacity-10" />
 
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-2 h-2 border border-ink-black rotate-45" />
-        <span className="text-[10px] uppercase tracking-widest opacity-60">今日黄历 · DAILY ALMANAC</span>
-        <div className="h-[1px] flex-1 bg-gradient-to-r from-ink-black/30 to-transparent" />
-      </div>
-
-      <div className="grid lg:grid-cols-12 gap-10">
+      <h2 className="panel-title">今日黄历</h2>
+      <div className="tool-layout">
         {/* 左侧：日期主信息 + 今日卦签 */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="min-w-0 space-y-5">
           <div className="flex items-start gap-3 sm:gap-4">
-            <div className="text-5xl sm:text-6xl font-brush text-imperial-red leading-none">{data.dayGanZhi}</div>
+            <div className="shrink-0 text-4xl min-[375px]:text-5xl font-brush text-imperial-red leading-none">{data.dayGanZhi}</div>
             <div className="space-y-1 pt-1">
-              <div className="text-lg font-bold tracking-widest">{data.lunarDate}</div>
-              <div className="text-[10px] opacity-50 tracking-[0.3em] font-bold uppercase">
+              <div className="text-base min-[375px]:text-lg font-bold tracking-wide">{data.lunarDate}</div>
+              <div className="text-xs text-ink-black/65 tracking-wide font-bold uppercase">
                 {data.solar} · {data.week}
               </div>
             </div>
@@ -164,38 +159,38 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
           </div>
 
           {/* 今日卦签 */}
-          <div className="p-5 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm space-y-3">
+          <div className="p-3 sm:p-4 bg-imperial-red/[0.02] border border-imperial-red/10 rounded-sm space-y-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-imperial-red" />
               <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-imperial-red">今日卦签 · DAILY QIAN</span>
             </div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
-              <div className="text-5xl sm:text-6xl font-calligraphy text-ink-black leading-none">{data.qian.symbol}</div>
+            <div className="flex items-start gap-3">
+              <div className="text-4xl sm:text-5xl font-calligraphy text-ink-black leading-none">{data.qian.symbol}</div>
               <div className="space-y-1 min-w-0">
                 <div className="text-lg sm:text-xl font-brush text-ink-black break-words">第{data.qian.number}卦 · {data.qian.hexName}</div>
                 <p className="text-[11px] text-ink-black/60 font-serif-sc italic leading-relaxed">{data.qian.judgement}</p>
                 <p className="text-[10px] text-ink-black/45 font-serif-sc leading-relaxed">{data.qian.meaning}</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-[1fr_auto_auto] lg:grid-cols-2 gap-2">
               <button
                 onClick={handleQianAI}
                 disabled={qianLoading}
-                className="flex-1 min-w-[140px] py-2.5 bg-ink-black text-white text-[10px] tracking-[0.3em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-30 flex items-center justify-center gap-2"
+                className="col-span-2 sm:col-span-1 lg:col-span-2 min-h-11 bg-ink-black text-white text-xs tracking-[0.3em] font-bold uppercase hover:bg-imperial-red transition-all disabled:opacity-30 flex items-center justify-center gap-2"
               >
                 {qianLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
                 {qianLoading ? '解签中...' : 'AI 解今日之签'}
               </button>
               <button
                 onClick={() => setShowPoster(true)}
-                className="px-3 py-2.5 border border-ink-black/25 text-ink-black/75 text-[10px] font-bold uppercase hover:border-imperial-red/50 hover:text-imperial-red transition-all flex items-center justify-center gap-1.5"
+                className="px-3 min-h-11 border border-ink-black/25 text-ink-black/75 text-xs font-bold uppercase hover:border-imperial-red/50 hover:text-imperial-red transition-all flex items-center justify-center gap-1.5"
                 title="生成分享海报"
               >
                 <Share2 className="w-3 h-3" /> 海报
               </button>
               <button
                 onClick={handleCopyQian}
-                className="px-3 py-2.5 border border-ink-black/25 text-ink-black/75 text-[10px] font-bold uppercase hover:border-imperial-red/50 hover:text-imperial-red transition-all flex items-center justify-center gap-1.5"
+                className="px-3 min-h-11 border border-ink-black/25 text-ink-black/75 text-xs font-bold uppercase hover:border-imperial-red/50 hover:text-imperial-red transition-all flex items-center justify-center gap-1.5"
                 title="复制签文"
               >
                 {copied ? <Check className="w-3 h-3 text-[#2d5a27]" /> : <Copy className="w-3 h-3" />}
@@ -222,7 +217,7 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
         </div>
 
         {/* 右侧：宜忌 / 吉神凶煞 / 吉时 */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="min-w-0 space-y-5">
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="p-5 bg-imperial-red/[0.03] border border-imperial-red/10 rounded-sm">
               <div className="flex items-center gap-2 mb-3">
@@ -231,7 +226,7 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
               </div>
               <div className="flex flex-wrap gap-2">
                 {data.yi.length > 0 ? data.yi.map(y => (
-                  <span key={y} className="text-[10px] px-2 py-1 bg-white border border-imperial-red/15 text-ink-black/70">{y}</span>
+                  <span key={y} className="text-xs px-2 py-1 bg-white border border-imperial-red/15 text-ink-black/70">{y}</span>
                 )) : <span className="text-[10px] opacity-40 italic">诸事平和，无所不宜</span>}
               </div>
             </div>
@@ -242,27 +237,27 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
               </div>
               <div className="flex flex-wrap gap-2">
                 {data.ji.length > 0 ? data.ji.map(j => (
-                  <span key={j} className="text-[10px] px-2 py-1 bg-white border border-ink-black/10 text-ink-black/50">{j}</span>
+                  <span key={j} className="text-xs px-2 py-1 bg-white border border-ink-black/10 text-ink-black/50">{j}</span>
                 )) : <span className="text-[10px] opacity-40 italic">无大忌，从容行事</span>}
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[10px]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">吉神宜趋</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">吉神宜趋</span>
               <span className="text-imperial-red font-serif-sc leading-relaxed">{data.jiShen || '—'}</span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">凶煞宜忌</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">凶煞宜忌</span>
               <span className="font-serif-sc leading-relaxed">{data.xiongSha || '—'}</span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">冲煞</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">冲煞</span>
               <span className="font-serif-sc leading-relaxed">冲{data.chong} · 煞{data.sha}</span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">值星 / 天神</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">值星 / 天神</span>
               <span className="font-serif-sc leading-relaxed">
                 {data.zhiXing}日 · {data.tianShen}
                 <span className={`ml-1 font-bold ${isHuangDao ? 'text-imperial-red' : 'text-ink-black/40'}`}>
@@ -271,19 +266,19 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
               </span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">二十八宿</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">二十八宿</span>
               <span className="font-serif-sc leading-relaxed">{data.xiu}宿 · {data.xiuAnimal}</span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">旬空</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">旬空</span>
               <span className="font-serif-sc leading-relaxed">{data.xun} · {data.xunKong}</span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">彭祖百忌</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">彭祖百忌</span>
               <span className="font-serif-sc leading-relaxed">{data.pengZu || '—'}</span>
             </div>
             <div className="p-3 border border-ink-black/5 bg-white/50">
-              <span className="block opacity-40 tracking-widest font-bold mb-1.5">神煞方位</span>
+              <span className="block text-ink-black/70 tracking-widest font-bold mb-1.5">神煞方位</span>
               <span className="font-serif-sc leading-relaxed">
                 {positions.map(p => `${p.label}${data.positions[p.key] || '?'}`).join(' · ')}
               </span>
@@ -296,7 +291,7 @@ export default function AlmanacPanel({ aiConfig }: { aiConfig: AIConfig }) {
               <div className="w-1.5 h-1.5 bg-imperial-red rotate-45" />
               <span className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-50">十二时辰吉凶 · TIME SLOTS</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-6 gap-2.5">
               {data.timeSlots.map(renderSlot)}
             </div>
           </div>
