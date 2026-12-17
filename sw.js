@@ -2,7 +2,7 @@
  * 策略：导航请求网络优先（失败回退缓存首页）；静态资源缓存优先（后台更新）
  * 更新代码后请递增 CACHE 版本号
  */
-const CACHE = 'tdx-cache-v3';
+const CACHE = 'tdx-cache-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tdx-cache-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
